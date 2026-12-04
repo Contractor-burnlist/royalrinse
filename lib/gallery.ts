@@ -380,11 +380,39 @@ export const detailGallery: GalleryImage[] = [
 ];
 
 /**
+ * Newest sedan interior, two after shots. 1080x1350, saved as progressive
+ * JPEGs. Cabin shots are filed under Interiors, same as the other sedans
+ * in this folder — Sedans is the exterior bucket, and it is still empty.
+ *
+ * These are also spliced into allGalleryImages right after the lead tile
+ * so they sit in the first row of /gallery. featureVehicles and HERO_ORDER
+ * are not touched; those are what the hero carousel and the homepage
+ * masonry read.
+ */
+export const sedanInteriorShots: GalleryImage[] = [
+  {
+    src: "/royal-interior/sedan-interior-front-seats.jpg",
+    alt: `Interior car detailing in ${AREA}, sedan cabin with cleaned cloth front seats, center console, and floor mats`,
+    width: 1080,
+    height: 1350,
+    category: "Interiors",
+  },
+  {
+    src: "/royal-interior/sedan-interior-console.jpg",
+    alt: `Interior car detailing in ${AREA}, sedan center console with cleaned cupholders, shifter, and armrest`,
+    width: 1080,
+    height: 1350,
+    category: "Interiors",
+  },
+];
+
+/**
  * Photos in public/royal-interior/. Feeds interiorGallery, which feeds
  * allGalleryImages — so anything added here shows up on /gallery,
  * automatically. (Not the homepage hero — that is an explicit allow-list.)
  */
 export const royalInteriorGallery: GalleryImage[] = [
+  ...sedanInteriorShots,
   {
     src: "/royal-interior/benz-interior.jpeg",
     alt: `Interior car detailing in ${AREA}, luxury sedan cabin with cleaned cream leather seats, dashboard, and wood trim`,
@@ -515,14 +543,34 @@ export const headlightRestorationPairs: BeforeAfterPair[] = [
 export const headlightRestorationGallery: GalleryImage[] =
   headlightRestorationPairs.flatMap((pair) => [pair.before, pair.after]);
 
+/**
+ * Gallery order. The lead tile stays first — allGalleryImages[0] is the
+ * fallback photo, and ferrari-hero.jpeg is the hero's slide 0. The new
+ * sedan interiors go directly after it so they are in the first row of
+ * /gallery, without moving any later shot relative to the others.
+ * HERO_ORDER still decides the carousel; this array does not.
+ */
+const featureShots = featureVehicles.flatMap((vehicle) => [
+  ...vehicle.exterior,
+  ...vehicle.interior,
+]);
+const leadIndex = featureShots.findIndex(
+  (image) => image.src === "/royal-feature/ferrari-hero.jpeg",
+);
+const galleryHead =
+  leadIndex === -1
+    ? [...sedanInteriorShots, ...featureShots]
+    : [
+        ...featureShots.slice(0, leadIndex + 1),
+        ...sedanInteriorShots,
+        ...featureShots.slice(leadIndex + 1),
+      ];
+
 /** Every photo on the site, de-duplicated by src. Powers the main /gallery. */
 export const allGalleryImages: GalleryImage[] = Array.from(
   new Map(
     [
-      ...featureVehicles.flatMap((vehicle) => [
-        ...vehicle.exterior,
-        ...vehicle.interior,
-      ]),
+      ...galleryHead,
       ...exteriorGallery,
       ...interiorGallery,
       ...detailGallery,
