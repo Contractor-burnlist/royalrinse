@@ -1,14 +1,17 @@
+export type CountyName = "Riverside" | "San Bernardino" | "San Diego";
+
 export type City = {
   slug: string;
   name: string;
-  county: "Riverside" | "San Diego";
+  county: CountyName;
 };
 
 /**
  * ORDER MATTERS: this is the order cities appear in on the service-area hub
- * and in every list built from it. The five priority markets lead their
- * county (Menifee, Temecula, Murrieta and Riverside in Riverside County; San
- * Diego in San Diego County); everything else follows.
+ * and in every list built from it. Priority markets lead Riverside County
+ * (Menifee, then Hemet) and San Diego County (San Diego). San Bernardino
+ * County is served, but those cities are listed in sanBernardinoCityNames
+ * rather than here, because they do not have pages yet.
  */
 export const cities: City[] = [
   { slug: "menifee", name: "Menifee", county: "Riverside" },
@@ -20,10 +23,12 @@ export const cities: City[] = [
   { slug: "canyon-lake", name: "Canyon Lake", county: "Riverside" },
   { slug: "perris", name: "Perris", county: "Riverside" },
   { slug: "hemet", name: "Hemet", county: "Riverside" },
+  { slug: "san-jacinto", name: "San Jacinto", county: "Riverside" },
   { slug: "corona", name: "Corona", county: "Riverside" },
   { slug: "moreno-valley", name: "Moreno Valley", county: "Riverside" },
   { slug: "san-diego", name: "San Diego", county: "San Diego" },
   { slug: "escondido", name: "Escondido", county: "San Diego" },
+  { slug: "fallbrook", name: "Fallbrook", county: "San Diego" },
   { slug: "la-jolla", name: "La Jolla", county: "San Diego" },
   { slug: "san-marcos", name: "San Marcos", county: "San Diego" },
   { slug: "carlsbad", name: "Carlsbad", county: "San Diego" },
@@ -43,10 +48,31 @@ export const cities: City[] = [
  */
 export const priorityCitySlugs = [
   "menifee",
+  "hemet",
   "temecula",
   "murrieta",
   "riverside",
   "san-diego",
+] as const;
+
+/**
+ * Cities in the header menu. Hemet, San Jacinto, and Perris are in the menu
+ * because they are core Riverside County markets, not because they outrank
+ * the priority list everywhere else.
+ */
+export const navCitySlugs = [
+  "menifee",
+  "hemet",
+  "san-jacinto",
+  "perris",
+  "moreno-valley",
+  "temecula",
+  "murrieta",
+  "riverside",
+  "corona",
+  "san-diego",
+  "fallbrook",
+  "escondido",
 ] as const;
 
 export const priorityCities: City[] = priorityCitySlugs
@@ -58,10 +84,25 @@ export const secondaryCities: City[] = cities.filter(
   (city) => !(priorityCitySlugs as readonly string[]).includes(city.slug),
 );
 
-/** Featured in the footer and homepage: the five priority markets. */
-export const featuredCities: City[] = priorityCities;
+export const navCities: City[] = navCitySlugs
+  .map((slug) => cities.find((city) => city.slug === slug))
+  .filter((city): city is City => Boolean(city));
 
-export const counties = ["Riverside", "San Diego"] as const;
+/** Footer and homepage chips: the header cities, so new pages are linked. */
+export const featuredCities: City[] = navCities;
+
+export const counties = ["Riverside", "San Bernardino", "San Diego"] as const;
+
+/**
+ * San Bernardino County cities we travel to. They do not have their own pages.
+ * A page needs a real local job to show, and we do not have one yet.
+ */
+export const sanBernardinoCityNames = [
+  "Fontana",
+  "Rialto",
+  "Redlands",
+  "San Bernardino",
+] as const;
 
 export function citiesInCounty(county: City["county"]): City[] {
   return cities.filter((city) => city.county === county);

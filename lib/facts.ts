@@ -11,7 +11,7 @@
  * on the site.
  */
 
-import { priorityCities } from "@/lib/serviceAreas";
+import { priorityCities, sanBernardinoCityNames } from "@/lib/serviceAreas";
 import { addOns, ceramicCoating, maintenancePlan, rvDetailing, tiers } from "@/lib/services";
 import {
   CROSS_PLATFORM_REVIEWS_LINE,
@@ -51,7 +51,7 @@ export const servicesSentence = `Our services include the ${joinList(
 export const businessFacts = {
   who: `${site.legalName} is a mobile auto detailing company based in Menifee, California.`,
   what: servicesSentence,
-  where: `We serve ${priorityCityList}, and the surrounding areas of Riverside County and San Diego County.`,
+  where: `We serve ${priorityCityList}, and the surrounding areas of Riverside County, San Bernardino County, and San Diego County. In San Bernardino County that includes ${joinList([...sanBernardinoCityNames])}.`,
   credentials: `Royal Rinse is licensed, insured, and bonded, registered with the California DLSE under license ${site.licenseNumber}.`,
   hours: `We are open Monday through Sunday, ${hoursText}.`,
   contact: `Call or text ${site.phone} to book or get a quote. Pricing is quote-based and depends on your vehicle's size and condition.`,

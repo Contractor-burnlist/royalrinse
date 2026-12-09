@@ -1,24 +1,29 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata, offerCatalogJsonLd } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import {
   addOns,
   ceramicCoating,
+  engineBayCleaning,
+  exteriorDetailing,
+  interiorDetailing,
   maintenancePlan,
+  paintCorrection,
   rvDetailing,
   tiers,
+  truckSuvDetailing,
 } from "@/lib/services";
+import { SERVICE_AREA_LINE } from "@/lib/site";
 import { addOnsPhoto } from "@/lib/serviceImages";
 import { QuoteCta } from "@/components/QuoteCta";
 import { Card, Container, Eyebrow, Icon, Section } from "@/components/ui";
 import { Gold } from "@/components/Gold";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Auto Detailing Services, Riverside & San Diego | Royal Rinse",
-  description:
-    "Mobile auto detailing in Menifee, Temecula & across Riverside & San Diego County: Bronze to Diamond packages, ceramic coating, paint correction, add-ons.",
+  title: "Auto Detailing Services | Royal Rinse",
+  description: `Mobile auto detailing in Menifee and across ${SERVICE_AREA_LINE}: Bronze to Diamond packages, ceramic coating, paint correction, and engine bay cleaning.`,
   path: "/services",
 });
 
@@ -65,6 +70,7 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Services", path: "/services" }])} />
+      <JsonLd data={offerCatalogJsonLd()} />
       <div className="metal-strong metal-edge-b">
         <Container className="py-16 sm:py-20">
           <Eyebrow>Services</Eyebrow>
@@ -73,7 +79,7 @@ export default function ServicesPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
             Five packages, ceramic coating, and a full add-on menu, all done on
-            site across Menifee, Temecula, and Riverside &amp; San Diego County.
+            site across Menifee, Hemet, and {SERVICE_AREA_LINE}.
           </p>
         </Container>
       </div>
@@ -101,6 +107,29 @@ export default function ServicesPage() {
         </div>
       </Section>
 
+      <Section className="!pb-0">
+        <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Specialty services
+        </h2>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            paintCorrection,
+            engineBayCleaning,
+            interiorDetailing,
+            exteriorDetailing,
+            truckSuvDetailing,
+          ].map((service) => (
+            <DirectoryCard
+              key={service.slug}
+              name={service.name}
+              tagline={service.tagline}
+              href={`/services/${service.slug}`}
+              icon="sparkle"
+            />
+          ))}
+        </div>
+      </Section>
+
       <Section id="add-ons" className="!pb-0">
         <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
           Add-ons
@@ -116,7 +145,16 @@ export default function ServicesPage() {
               <li key={addOn.name} className="flex gap-3">
                 <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-chrome" />
                 <p className="text-sm leading-relaxed text-muted">
-                  <span className="font-semibold text-ink">{addOn.name}</span>: {addOn.desc}
+                  <span className="font-semibold text-ink">
+                    {addOn.name === "Engine Bay Cleaning" ? (
+                      <Link href="/services/engine-bay-cleaning" className="hover:text-accent">
+                        {addOn.name}
+                      </Link>
+                    ) : (
+                      addOn.name
+                    )}
+                  </span>
+                  : {addOn.desc}
                 </p>
               </li>
             ))}
@@ -129,7 +167,7 @@ export default function ServicesPage() {
                 alt={addOnsPhoto.alt}
                 fill
                 loading="lazy"
-                quality={85}
+                quality={75}
                 // The figure is capped at 20rem on every breakpoint, so the
                 // slot is a flat 320px — a 2268px source, never upscaled.
                 sizes="320px"

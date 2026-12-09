@@ -130,7 +130,7 @@ export function LightboxGrid({
                   height={image.height}
                   loading={index < eagerCount ? "eager" : "lazy"}
                   priority={index < eagerCount}
-                  quality={90}
+                  quality={75}
                   sizes={sizes}
                   className="h-auto w-full transition-transform duration-500 motion-safe:group-hover:scale-105"
                 />
@@ -154,7 +154,7 @@ export function LightboxGrid({
                   fill
                   loading={index < eagerCount ? "eager" : "lazy"}
                   priority={index < eagerCount}
-                  quality={85}
+                  quality={75}
                   // Matches the real tile width so the optimizer serves the
                   // right size (and never upscales past the source).
                   sizes={sizes}
@@ -230,7 +230,7 @@ export function LightboxGrid({
               alt={active.alt}
               fill
               priority
-              quality={90}
+              quality={75}
               sizes="100vw"
               className="rounded-2xl object-contain drop-shadow-2xl"
             />

@@ -11,7 +11,7 @@ import {
 } from "@/lib/services";
 import { serviceDetailPhoto } from "@/lib/serviceImages";
 import { SERVICE_AREA_LINE } from "@/lib/site";
-import { AREA_SERVED_PRIMARY, breadcrumbJsonLd, buildMetadata, PROVIDER_REF } from "@/lib/seo";
+import { AREA_SERVED, breadcrumbJsonLd, buildMetadata, faqJsonLd, PROVIDER_REF } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/url";
 import { QuoteCta } from "@/components/QuoteCta";
 import { Card, Container, Eyebrow, Icon, Section } from "@/components/ui";
@@ -27,11 +27,10 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   if (!detail) return {};
 
   return buildMetadata({
-    title: `${detail.name}, Mobile Detailing | Royal Rinse`,
-    description: `${detail.name} in ${SERVICE_AREA_LINE}. ${detail.intro}`.slice(
-      0,
-      158,
-    ),
+    title: detail.seoTitle ?? `${detail.name}, Mobile Detailing | Royal Rinse`,
+    description:
+      detail.metaDescription ??
+      `${detail.name} in ${SERVICE_AREA_LINE}. ${detail.intro}`.slice(0, 158),
     path: `/services/${detail.slug}`,
   });
 }
@@ -49,7 +48,7 @@ export default function ServiceDetailPage({ params }: { params: Params }) {
         alt={photo.alt}
         fill
         loading="lazy"
-        quality={85}
+        quality={75}
         // Capped at max-w-sm (384px); narrower phones get the column width.
         sizes="(min-width: 432px) 384px, 92vw"
         className="object-cover"
@@ -64,7 +63,7 @@ export default function ServiceDetailPage({ params }: { params: Params }) {
     serviceType: detail.name,
     description: detail.intro,
     "@id": `${absoluteUrl(`/services/${detail.slug}`)}#service`,
-    areaServed: AREA_SERVED_PRIMARY,
+    areaServed: AREA_SERVED,
     url: absoluteUrl(`/services/${detail.slug}`),
     provider: PROVIDER_REF,
   };
@@ -72,6 +71,7 @@ export default function ServiceDetailPage({ params }: { params: Params }) {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Services", path: "/services" }, { name: detail.name, path: `/services/${detail.slug}` }])} />
+      {detail.faqs?.length ? <JsonLd data={faqJsonLd(detail.faqs)} /> : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
@@ -80,9 +80,12 @@ export default function ServiceDetailPage({ params }: { params: Params }) {
         <Container className="py-16 sm:py-20">
           <Eyebrow>Service</Eyebrow>
           <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-metal sm:text-5xl">
-            {detail.name}
+            {detail.h1 ?? detail.name}
           </h1>
           <p className="mt-3 text-lg text-chrome">{detail.tagline}</p>
+          {detail.answer ? (
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink">{detail.answer}</p>
+          ) : null}
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
             {detail.intro}
           </p>
@@ -174,6 +177,69 @@ export default function ServiceDetailPage({ params }: { params: Params }) {
             {detail.includes ? photoFigure : null}
           </div>
         </div>
+
+        {detail.process?.length ? (
+          <div className="mt-12">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-ink">How it goes</h2>
+            <ol className="mt-6 grid gap-4 lg:grid-cols-3">
+              {detail.process.map((step, index) => (
+                <li key={step.title}>
+                  <Card>
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-chrome">
+                      Step {index + 1}
+                    </p>
+                    <h3 className="mt-2 font-display text-base font-bold text-ink">{step.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
+                  </Card>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : null}
+
+        {detail.whoFor ? (
+          <div className="mt-12 max-w-3xl">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-ink">Who it is for</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted">{detail.whoFor}</p>
+          </div>
+        ) : null}
+
+        {detail.duration ? (
+          <div className="mt-12 max-w-3xl">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-ink">How long it takes</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted">{detail.duration}</p>
+          </div>
+        ) : null}
+
+        {detail.faqs?.length ? (
+          <div className="mt-12">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-ink">Questions</h2>
+            <dl className="mt-6 max-w-3xl divide-y divide-hairline">
+              {detail.faqs.map((faq) => (
+                <div key={faq.question} className="py-6 first:pt-0">
+                  <dt className="font-display text-lg font-bold text-ink">{faq.question}</dt>
+                  <dd className="mt-2 text-base leading-relaxed text-muted">{faq.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ) : null}
+
+        {detail.related?.length ? (
+          <ul className="mt-10 flex flex-wrap gap-4">
+            {detail.related.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-ink"
+                >
+                  {item.label}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
 
         {detail.slug === "ceramic-coating" ? (
           <p className="mt-12 rounded-xl border border-hairline bg-surface px-5 py-4 text-sm leading-relaxed text-chrome">

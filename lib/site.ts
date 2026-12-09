@@ -39,19 +39,17 @@ export const GOOGLE_MAP_EMBED_URL =
 export const PRICE_RANGE = "$$";
 
 /**
- * Google aggregate rating for the LocalBusiness schema.
- *
- * Real Google Business Profile figures ONLY: 5.0 stars across 42 reviews.
- * Never put the cross-platform total here. Google expects aggregateRating to
- * match the reviews tied to the entity it verifies, and a blended number risks
- * listing problems.
+ * On-page Google figures only. Do not put these in JSON-LD. The owner kept
+ * the cross-platform "300+" badge, and review markup stays off the site so a
+ * stale count cannot ship in schema. 5.0 / 42 is the figure already published
+ * on the site. Do not change it without a fresh count from the Google profile.
  */
 export const AGGREGATE_RATING: {
   ratingValue: number;
   reviewCount: number;
 } | null = { ratingValue: 5.0, reviewCount: 42 };
 
-/** On-page display strings for the Google rating (schema uses AGGREGATE_RATING). */
+/** On-page display strings. Never copied into JSON-LD. */
 export const REVIEW_RATING_DISPLAY = "5.0";
 export const REVIEW_COUNT_DISPLAY = "42";
 
@@ -62,23 +60,30 @@ export const REVIEW_COUNT_DISPLAY = "42";
 export const TOTAL_REVIEW_COUNT_DISPLAY = "300+";
 export const CROSS_PLATFORM_REVIEWS_LINE = `${TOTAL_REVIEW_COUNT_DISPLAY} five-star reviews across Google, Facebook, and Thumbtack`;
 
-/** The counties served. The generic region line, used in many places. */
-export const SERVICE_AREA_LINE = "Riverside & San Diego County";
 /**
- * Priority-market phrasing — leads with our home base (Menifee) and Temecula,
- * then the wider region. Use this for the highest-visibility geo copy (hero
- * eyebrow, service-area teaser, footer) so the site emphasizes where we most
- * want to rank, without deleting the broader region.
+ * The three counties we serve. Use this exact phrasing in copy, titles, and
+ * meta descriptions so the site, the footer, and schema tell one story.
+ * Menifee is the only base city. Hemet is a core service city, not a second base.
+ */
+export const SERVICE_AREA_LINE =
+  "Riverside, San Bernardino, and San Diego counties";
+/**
+ * Highest-visibility geo line: home base, the Hemet core market, then all
+ * three counties.
  */
 export const SERVICE_AREA_SHORT =
-  "Serving Menifee, Temecula & all of Riverside & San Diego County";
+  "Serving Menifee, Hemet, and Riverside, San Bernardino, and San Diego counties";
 export const SERVICE_AREA_PRIORITY =
-  "Menifee, Temecula & all of Riverside & San Diego County";
+  "Menifee, Hemet, and Riverside, San Bernardino, and San Diego counties";
 /** Counties as separate entities, for JSON-LD areaServed. */
 export const SERVICE_AREA_COUNTIES = [
   "Riverside County, CA",
+  "San Bernardino County, CA",
   "San Diego County, CA",
 ];
+
+/** schema.org telephone. Visible copy keeps PHONE_DISPLAY. */
+export const PHONE_SCHEMA = "+1-951-338-9117";
 
 export const site = {
   /** Display brand used in visible UI. */

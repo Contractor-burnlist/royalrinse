@@ -8,7 +8,7 @@ import { QuoteCta } from "@/components/QuoteCta";
 import { Container, Eyebrow, Section } from "@/components/ui";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Mobile Detailing FAQ | Royal Rinse, Riverside & San Diego",
+  title: "Mobile Detailing FAQ | Royal Rinse, Riverside, San Bernardino & San Diego",
   description:
     "Answers about Royal Rinse mobile auto detailing: costs, ceramic coating, service area, how long a detail takes, licensing, and our 10% military discount.",
   path: "/faq",
@@ -42,7 +42,7 @@ export default function FaqPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
             Straight answers about mobile auto detailing with Royal Rinse across
-            Riverside &amp; San Diego County. Still have a question?{" "}
+            Riverside, San Bernardino, and San Diego counties. Still have a question?{" "}
             <a
               href={telHref}
               className="font-semibold text-accent transition-colors hover:text-ink"

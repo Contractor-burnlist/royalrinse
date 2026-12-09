@@ -32,7 +32,7 @@ import theme from "../site-theme.module.css";
 export const metadata: Metadata = buildMetadata({
   title: "Fleet Vehicle Detailing in Riverside County | Royal Rinse",
   description:
-    "Fleet vehicle detailing in Riverside County: work vans, company cars, and trucks detailed on site at your lot in Menifee, Temecula, Murrieta, and San Diego.",
+    "Fleet vehicle detailing across Riverside, San Bernardino, and San Diego counties: work vans, company cars, and trucks detailed on site at your lot.",
   path: "/fleet",
 });
 
@@ -110,7 +110,7 @@ const takeaways = [
   "Vehicles stay in service: nobody drives them to a shop and back.",
   "Fleet service can be a recurring weekly, bi-weekly, or monthly wash, full details, or ceramic coating.",
   "Fleet pricing is quoted per fleet, based on vehicle count, vehicle size, and service level.",
-  "We serve Menifee, Temecula, Murrieta, Riverside, San Diego, and the surrounding areas of Riverside County and San Diego County.",
+  "We serve Menifee, Temecula, Murrieta, Riverside, San Diego, and the surrounding areas of Riverside County, San Bernardino County, and San Diego County.",
 ];
 
 const faqs = [
@@ -137,7 +137,7 @@ const faqs = [
   {
     question: "What areas do you serve?",
     answer:
-      "We serve Menifee, Temecula, Murrieta, Riverside, San Diego, and the surrounding areas of Riverside County and San Diego County. Royal Rinse is based in Menifee, California.",
+      "We serve Menifee, Temecula, Murrieta, Riverside, San Diego, and the surrounding areas of Riverside County, San Bernardino County, and San Diego County. Royal Rinse is based in Menifee, California.",
   },
 ];
 
@@ -182,7 +182,7 @@ export default function FleetPage() {
             alt="Work truck detailed on site in a residential driveway, with the Royal Rinse mobile rig parked behind it"
             fill
             priority
-            quality={85}
+            quality={75}
             sizes="100vw"
             className="object-cover object-[52%_50%]"
           />
@@ -212,12 +212,12 @@ export default function FleetPage() {
           <div className="max-w-3xl">
             <Eyebrow>Fleet &amp; Commercial</Eyebrow>
             <h1 className="mt-4 font-display text-[2.75rem] font-bold leading-[0.98] tracking-[-0.02em] text-[#f2f4f6] sm:text-6xl lg:text-7xl">
-              Your fleet, <Gold>detailed on site.</Gold>
+              Fleet detailing in the <Gold>Inland Empire</Gold>, on site.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#dfe3e8] sm:text-xl">
-              We service multiple vehicles at your location across Menifee,
-              Temecula, Murrieta, Riverside, and San Diego. No downtime, no
-              shuttling vehicles to a shop.
+              We service multiple vehicles at your lot or office across Riverside,
+              San Bernardino, and San Diego counties. No downtime, no shuttling
+              vehicles to a shop.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               {/* Fleet leads come in by phone, not as regular bookings. */}
@@ -237,9 +237,9 @@ export default function FleetPage() {
         <div className="max-w-3xl">
           <p className="text-lg leading-relaxed text-ink sm:text-xl">
             Royal Rinse Mobile Detailing provides fleet vehicle detailing across
-            Riverside County and San Diego County, cleaning work vans, company
-            cars, and trucks on site at your lot or job site so they never leave
-            service.
+            Riverside County, San Bernardino County, and San Diego County, cleaning
+            work vans, company cars, and trucks on site at your lot or job site so
+            they never leave service.
           </p>
           <section
             aria-labelledby="key-takeaways"

@@ -66,7 +66,7 @@ function ComparisonPhoto({
         alt={image.alt}
         width={image.width}
         height={image.height}
-        quality={90}
+        quality={75}
         sizes="(max-width: 639px) calc(100vw - 2.5rem), 540px"
         className="h-auto w-full"
         // priority already disables lazy loading; don't pass both.

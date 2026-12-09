@@ -30,6 +30,7 @@
  * That is the whole inline grammar — every addition is a parser to maintain.
  */
 
+import { guidePosts } from "@/lib/guidePosts";
 import { allGalleryImages, type GalleryImage } from "@/lib/gallery";
 
 export type BlogBlock =
@@ -76,6 +77,8 @@ export type BlogPost = {
   /** ISO yyyy-mm-dd. */
   date: string;
   author: string;
+  /** Team member slug when the byline is a person already named on the site. */
+  authorSlug?: string;
   coverImage?: GalleryImage;
   /**
    * One direct, quotable sentence that answers the post's question. Rendered
@@ -115,14 +118,16 @@ export type BlogPost = {
 const photo = (file: string): GalleryImage | undefined =>
   allGalleryImages.find((image) => image.src.endsWith(file));
 
-export const posts: BlogPost[] = [
+const corePosts: BlogPost[] = [
   {
     slug: "what-is-ceramic-coating",
     title: "What Is Ceramic Coating? Why It's Worth It, and How Long It Lasts",
     excerpt:
       "Ceramic coating bonds to your paint instead of sitting on top of it, which is why it lasts years, not weeks. What it does, and who it's worth it for.",
     date: "2026-07-24",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     // 3840x5120 — the only Ferrari shot large enough to run wide without
     // upscaling, and deep gloss is exactly what this article is about.
     coverImage: photo("ferrari-hero-2.jpeg"),
@@ -263,7 +268,7 @@ export const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "All of it is mobile. Our rig arrives self-contained with its own water and power, so the work happens in your driveway, in [Menifee](/service-area/menifee), [Temecula](/service-area/temecula), or anywhere across Riverside & San Diego County.",
+        text: "All of it is mobile. Our rig arrives self-contained with its own water and power, so the work happens in your driveway, in [Menifee](/service-area/menifee), [Temecula](/service-area/temecula), or anywhere across Riverside, San Bernardino, and San Diego counties.",
       },
       {
         type: "p",
@@ -283,7 +288,9 @@ export const posts: BlogPost[] = [
     excerpt:
       "Wax, sealant, or ceramic coating? They protect your paint in very different ways, at very different price points. Here's how to pick the one that fits your car and how you actually use it.",
     date: "2026-08-07",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     // 2921x2958 — glossy white exterior, large enough to run wide unscaled.
     coverImage: photo("tesla-2.jpeg"),
     summary:
@@ -401,7 +408,7 @@ export const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "And all of it is mobile. Our rig arrives self-contained with its own water and power, so whichever level you choose is applied right in your driveway across Riverside & San Diego County: [Menifee](/service-area/menifee), [Temecula](/service-area/temecula), Murrieta and beyond. Not sure which is right? Call or book online and we'll give you a straight recommendation for your vehicle.",
+        text: "And all of it is mobile. Our rig arrives self-contained with its own water and power, so whichever level you choose is applied right in your driveway across Riverside, San Bernardino, and San Diego counties: [Menifee](/service-area/menifee), [Temecula](/service-area/temecula), Murrieta and beyond. Not sure which is right? Call or book online and we'll give you a straight recommendation for your vehicle.",
       },
       {
         type: "callout",
@@ -416,7 +423,9 @@ export const posts: BlogPost[] = [
     excerpt:
       "Detailing prices vary for real reasons: vehicle size, condition, and how deep the service goes. Here's what actually drives the cost of mobile detailing in the Temecula and Menifee area.",
     date: "2026-08-21",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     // 2268x4032 — the Royal Rinse mobile rig; on-theme for a mobile-cost post.
     coverImage: photo("royal-truck-1.jpeg"),
     summary:
@@ -507,7 +516,7 @@ export const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Everything is mobile across Riverside & San Diego County. For a custom quote on your vehicle, browse the [packages page](/packages), then call **(951) 338-9117** or book online. We'll give you an honest number for the car in your driveway, with no pressure and no obligation to book.",
+        text: "Everything is mobile across Riverside, San Bernardino, and San Diego counties. For a custom quote on your vehicle, browse the [packages page](/packages), then call **(951) 338-9117** or book online. We'll give you an honest number for the car in your driveway, with no pressure and no obligation to book.",
       },
     ],
   },
@@ -522,7 +531,9 @@ export const posts: BlogPost[] = [
     excerpt:
       "Luxury and exotic vehicles have delicate paint and high stakes. They need a specialist, not a wash tunnel. What that looks like in Menifee & Temecula.",
     date: "2026-09-04",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     coverImage: photo("ferrari-hero-3.jpeg"),
     summary:
       "Luxury and exotic cars need specialist detailing because their softer clear coats, delicate interior materials, and high value leave very little room for error.",
@@ -540,7 +551,7 @@ export const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Royal Rinse is a mobile detailing company based in Menifee that specializes in high-end automotive care across Temecula, Menifee, and all of Riverside & San Diego County. Here's why these vehicles demand a specialist, and what specialized care actually looks like.",
+        text: "Royal Rinse is a mobile detailing company based in Menifee that specializes in high-end automotive care across Temecula, Menifee, and all of Riverside, San Bernardino, and San Diego counties. Here's why these vehicles demand a specialist, and what specialized care actually looks like.",
       },
 
       { type: "h2", text: "Why do luxury and exotic vehicles need specialist care?" },
@@ -613,7 +624,7 @@ export const posts: BlogPost[] = [
       { type: "h2", text: "Where can you get luxury car detailing in Temecula and Menifee?" },
       {
         type: "p",
-        text: "Royal Rinse is licensed, insured, and bonded, based in Menifee and serving Temecula and the luxury communities across Riverside & San Diego County. If your vehicle deserves more than a quick wash, see our [detailing packages](/packages) or read [what ceramic coating is and how long it lasts](/blog/what-is-ceramic-coating), then reach out for a straight recommendation. Call now for an instant quote, or book online, and we'll bring specialist care to your driveway.",
+        text: "Royal Rinse is licensed, insured, and bonded, based in Menifee and serving Temecula and the luxury communities across Riverside, San Bernardino, and San Diego counties. If your vehicle deserves more than a quick wash, see our [detailing packages](/packages) or read [what ceramic coating is and how long it lasts](/blog/what-is-ceramic-coating), then reach out for a straight recommendation. Call now for an instant quote, or book online, and we'll bring specialist care to your driveway.",
       },
     ],
   },
@@ -623,9 +634,11 @@ export const posts: BlogPost[] = [
     title:
       "Protecting Exotic Paint: Ceramic Coating and Paint Correction for High-End Vehicles",
     excerpt:
-      "On an exotic, the paint is expensive and unforgiving. How paint correction and ceramic coating protect premium finishes in Menifee, Temecula & San Diego.",
+      "On an exotic, the paint is expensive and unforgiving. How paint correction and ceramic coating protect premium finishes in Menifee, Temecula, and Riverside, San Bernardino, and San Diego counties.",
     date: "2026-09-18",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     coverImage: photo("vehicle-2-ext-1.jpg"),
     summary:
       "On exotic and luxury vehicles, paint correction restores the finish and ceramic coating protects it, and the correction should always come first.",
@@ -643,7 +656,7 @@ export const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Royal Rinse specializes in paint protection for luxury and exotic vehicles across Menifee, Temecula, and Riverside & San Diego County. Here's how correction and coating work on premium paint, and why our climate makes them especially worthwhile.",
+        text: "Royal Rinse specializes in paint protection for luxury and exotic vehicles across Menifee, Temecula, and Riverside, San Bernardino, and San Diego counties. Here's how correction and coating work on premium paint, and why our climate makes them especially worthwhile.",
       },
 
       { type: "h2", text: "Why is exotic and luxury paint different?" },
@@ -722,7 +735,7 @@ export const posts: BlogPost[] = [
       { type: "h2", text: "Protect the paint, we come to you" },
       {
         type: "p",
-        text: "Royal Rinse brings specialist paint correction and ceramic coating to your driveway across Menifee, Temecula, and Riverside & San Diego County, licensed, insured, and fully mobile. Call now for an instant quote, or book online, and we'll recommend the right level of protection for your vehicle.",
+        text: "Royal Rinse brings specialist paint correction and ceramic coating to your driveway across Menifee, Temecula, and Riverside, San Bernardino, and San Diego counties, licensed, insured, and fully mobile. Call now for an instant quote, or book online, and we'll recommend the right level of protection for your vehicle.",
       },
       {
         type: "callout",
@@ -740,7 +753,9 @@ export const posts: BlogPost[] = [
     excerpt:
       "Deionized water (DI), 'spot-free water', is the pro-grade water most car owners have never heard of, and why it separates a good detail from a flawless one.",
     date: "2026-10-02",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     // White Ferrari, glossy — a clean exterior that shows exactly the
     // spot-free, deep-gloss finish this article is about. Distinct from
     // every other post's cover.
@@ -752,7 +767,7 @@ export const posts: BlogPost[] = [
       "Using DI water for the wash and every rinse means no new minerals are added to the paint while it is being cleaned.",
       "A final DI rinse dries spot-free, which also means less towel drying, one of the common causes of swirl marks.",
       "The result is deeper gloss, streak-free glass and chrome, and a finish that still looks flawless after the car dries.",
-      "Royal Rinse brings deionized water to your driveway across Menifee, Temecula, and Riverside and San Diego County.",
+      "Royal Rinse brings deionized water to your driveway across Menifee, Temecula, and Riverside, San Bernardino, and San Diego counties.",
     ],
     body: [
       {
@@ -820,7 +835,7 @@ export const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Royal Rinse uses **deionized water in its process**, bringing wash-bay-grade water quality straight to your driveway across [Menifee](/service-area/menifee), Temecula, and all of Riverside & San Diego County. You get the spot-free result of a professional facility without your vehicle ever leaving home.",
+        text: "Royal Rinse uses **deionized water in its process**, bringing wash-bay-grade water quality straight to your driveway across [Menifee](/service-area/menifee), Temecula, and all of Riverside, San Bernardino, and San Diego counties. You get the spot-free result of a professional facility without your vehicle ever leaving home.",
       },
 
       { type: "h2", text: "Should a deionized water wash be paired with paint protection?" },
@@ -832,7 +847,7 @@ export const posts: BlogPost[] = [
       { type: "h2", text: "Where can you get deionized water detailing in Menifee?" },
       {
         type: "p",
-        text: "Royal Rinse is a licensed, insured mobile detailer based in Menifee, serving Temecula and all of Riverside & San Diego County, and we bring deionized, spot-free water to your driveway. Compare our [detailing packages](/packages), then call now for an instant quote or book online, and we'll leave your vehicle flawless, not freckled.",
+        text: "Royal Rinse is a licensed, insured mobile detailer based in Menifee, serving Temecula and all of Riverside, San Bernardino, and San Diego counties, and we bring deionized, spot-free water to your driveway. Compare our [detailing packages](/packages), then call now for an instant quote or book online, and we'll leave your vehicle flawless, not freckled.",
       },
     ],
   },
@@ -845,9 +860,11 @@ export const posts: BlogPost[] = [
     title:
       "How We Care for Classic Cars (Like the C2 Corvette Stingray We Just Detailed)",
     excerpt:
-      "Classic car detailing takes a different hand than modern paint. How we work on classics and collector cars across Menifee, Temecula and San Diego County.",
+      "Classic car detailing takes a different hand than modern paint. How we work on classics and collector cars across Menifee, Temecula, and Riverside, San Bernardino, and San Diego counties.",
     date: "2026-08-08",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     /**
      * corvette-c2-3 is the only one of the three not already carrying a cover
      * slot elsewhere (corvette-c2-2 leads /service-area/riverside).
@@ -867,7 +884,7 @@ export const posts: BlogPost[] = [
       "Real chrome, stainless, anodized aluminum, and pot metal each need dedicated metal polishes, not modern all-purpose cleaners.",
       "Classics are not sealed like modern cars, so we use minimal water and dry every seam with forced air to prevent rust.",
       "Original interiors and engine bays get gentle, low-moisture cleaning that preserves original finishes, labels, and patina.",
-      "Royal Rinse details classic and collector cars on site at your home or storage unit across Menifee, Temecula, Riverside County, and San Diego County.",
+      "Royal Rinse details classic and collector cars on site at your home or storage unit across Menifee, Temecula, and Riverside, San Bernardino, and San Diego counties.",
     ],
     body: [
       {
@@ -876,7 +893,7 @@ export const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "That is the part people outside this trade tend to miss. A car like that is somebody's baby, often rebuilt over years of weekends or handed down from someone no longer around to ask about it. We care for classic and collector cars regularly across Menifee, Temecula, and the wider Riverside and San Diego County area, and every one gets handled as irreplaceable. Because it is. You cannot order another, and you cannot put original paint back once it is gone.",
+        text: "That is the part people outside this trade tend to miss. A car like that is somebody's baby, often rebuilt over years of weekends or handed down from someone no longer around to ask about it. We care for classic and collector cars regularly across Menifee, Temecula, and the wider Riverside, San Bernardino, and San Diego counties area, and every one gets handled as irreplaceable. Because it is. You cannot order another, and you cannot put original paint back once it is gone.",
       },
       {
         type: "image",
@@ -942,7 +959,7 @@ export const posts: BlogPost[] = [
       },
       {
         type: "callout",
-        text: "Royal Rinse details classic and collector cars on site, at your home or storage unit, anywhere in Menifee, Temecula, Riverside County and San Diego County. We work on single-stage and original paint, original interiors, and unrestored survivors.",
+        text: "Royal Rinse details classic and collector cars on site, at your home or storage unit, anywhere in Menifee, Temecula, Riverside County, San Bernardino County, and San Diego County. We work on single-stage and original paint, original interiors, and unrestored survivors.",
       },
 
       { type: "h2", text: "Earning the keys" },
@@ -958,7 +975,7 @@ export const posts: BlogPost[] = [
       { type: "h2", text: "Where can you get classic car detailing in Menifee and Temecula?" },
       {
         type: "p",
-        text: "Royal Rinse Mobile Detailing details classic and collector cars throughout [Menifee](/service-area/menifee), [Temecula](/service-area/temecula), Riverside and across San Diego County, and we come to you. The same standard goes into [luxury and exotic vehicles](/blog/luxury-exotic-car-detailing-temecula-menifee), and on a finish you intend to keep, [a ceramic coating](/blog/what-is-ceramic-coating) is worth talking about once the paint itself is sorted. There is more of our work in the [gallery](/gallery).",
+        text: "Royal Rinse Mobile Detailing details classic and collector cars throughout [Menifee](/service-area/menifee), [Temecula](/service-area/temecula), Riverside, San Bernardino, and San Diego counties, and we come to you. The same standard goes into [luxury and exotic vehicles](/blog/luxury-exotic-car-detailing-temecula-menifee), and on a finish you intend to keep, [a ceramic coating](/blog/what-is-ceramic-coating) is worth talking about once the paint itself is sorted. There is more of our work in the [gallery](/gallery).",
       },
       {
         type: "p",
@@ -975,10 +992,12 @@ export const posts: BlogPost[] = [
     excerpt:
       "A car's condition at sale is decided years before the listing. How regular detailing protects paint, interior, and resale value, especially under inland SoCal sun.",
     date: "2026-10-03",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     coverImage: photo("white-porsche-1.jpeg"),
     coverAlt:
-      "Clean white sports coupe with glossy, well-kept paint after a full exterior detail, showing how car detailing protects resale value in Riverside and San Diego County",
+      "Clean white sports coupe with glossy, well-kept paint after a full exterior detail, showing how car detailing protects resale value",
     summary:
       "Regular car detailing protects resale value by keeping the paint, trim, and interior in the condition buyers and appraisers reward, and by stopping small damage before it becomes expensive to reverse.",
     takeaways: [
@@ -1120,10 +1139,12 @@ export const posts: BlogPost[] = [
     excerpt:
       "The interior is where you spend all your time with the car, and where damage happens quietly. What builds up, why vacuuming is not enough, and what proper interior detailing does.",
     date: "2026-10-03",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     coverImage: photo("tesla-1.jpeg"),
     coverAlt:
-      "Interior detailing result: electric SUV cabin with cleaned white leather seats, dashboard, and door sill, detailed on site by a mobile detailer in Riverside and San Diego County",
+      "Interior detailing result: electric SUV cabin with cleaned white leather seats, dashboard, and door sill, detailed on site by a mobile detailer",
     summary:
       "Interior detailing matters because the cabin is where you spend all your time with the car, and it is also where dust, body oils, spills, and sun cause damage quietly until it becomes permanent.",
     takeaways: [
@@ -1262,10 +1283,12 @@ export const posts: BlogPost[] = [
     excerpt:
       "Swirl marks are thousands of fine scratches in the clear coat, and almost all of them come from washing. What paint correction is, how it works, and why it comes before ceramic coating.",
     date: "2026-10-03",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     coverImage: photo("exterior-4.jpg"),
     coverAlt:
-      "Glossy black pickup truck paint after a full exterior detail, showing the deep, swirl-free finish that paint correction restores, mobile detailing in Riverside and San Diego County",
+      "Glossy black pickup truck paint after a full exterior detail, showing the deep, swirl-free finish that paint correction restores, mobile detailing",
     summary:
       "Swirl marks are thousands of fine scratches in a car's clear coat, almost all caused by how the car was washed and dried, and paint correction removes them by carefully machine polishing the clear coat level again.",
     takeaways: [
@@ -1419,10 +1442,12 @@ export const posts: BlogPost[] = [
     excerpt:
       "Most vehicles do well with a maintenance wash every two to four weeks and a full detail a few times a year. The factors that change that, and a realistic schedule to follow.",
     date: "2026-10-03",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     coverImage: photo("suv-exterior-2.jpeg"),
     coverAlt:
-      "Off-road SUV with a clean gloss finish after a scheduled exterior detail, part of a regular car detailing schedule in Riverside and San Diego County",
+      "Off-road SUV with a clean gloss finish after a scheduled exterior detail, part of a regular car detailing schedule",
     summary:
       "Most vehicles do well with a maintenance wash every two to four weeks and a full detail a few times a year, with paint protection renewed on its own schedule. Garage storage, daily mileage, pets, kids, and existing protection all shift that schedule.",
     takeaways: [
@@ -1569,7 +1594,9 @@ export const posts: BlogPost[] = [
     excerpt:
       "Electric cars need a different detailing approach than gas cars. Softer paint, charge ports, big touchscreens, vegan leather, and a frunk where the engine bay used to be.",
     date: "2026-10-15",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     // Both Tesla shots already carry a cover (tesla-2 on ceramic-coating-vs-wax,
     // tesla-1 on why-interior-detailing-matters). tesla-2 is reused here
     // because it is the exterior, recognizably a Tesla; tesla-1 goes inline.
@@ -1709,7 +1736,7 @@ export const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Royal Rinse Mobile Detailing brings Tesla and EV detailing to your driveway across [Temecula](/service-area/temecula), [Menifee](/service-area/menifee), Murrieta, and the rest of Riverside and San Diego County. We are licensed, insured, and bonded, and pricing is quote-based on your vehicle's size and condition. Call now for an instant quote, text us at (951) 338-9117, or book online.",
+        text: "Royal Rinse Mobile Detailing brings Tesla and EV detailing to your driveway across [Temecula](/service-area/temecula), [Menifee](/service-area/menifee), Murrieta, and the rest of Riverside, San Bernardino, and San Diego counties. We are licensed, insured, and bonded, and pricing is quote-based on your vehicle's size and condition. Call now for an instant quote, text us at (951) 338-9117, or book online.",
       },
     ],
   },
@@ -1722,7 +1749,9 @@ export const posts: BlogPost[] = [
     excerpt:
       "Inland Riverside County water is hard, and washing with it at home is a leading cause of water spots and mineral etching. What it does to paint, glass, and wheels, and the fix.",
     date: "2026-10-15",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     coverImage: photo("wheel-detail-1.jpeg"),
     coverAlt:
       "Dark gray car and gloss black wheel after a spot-free mobile wash in Menifee, California, where hard water spots on car paint show worst on dark finishes",
@@ -1881,7 +1910,9 @@ export const posts: BlogPost[] = [
     excerpt:
       "Inland Riverside County summers damage paint and interiors faster than coastal conditions, and the damage builds up gradually. How it happens, and what actually slows it down.",
     date: "2026-10-15",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     coverImage: photo("wheel-detail-3.jpeg"),
     coverAlt:
       "White Porsche with glossy paint and a cleaned silver wheel under a bright, cloudless sky, the kind of daily exposure behind sun damage to car paint in Riverside County",
@@ -2044,7 +2075,9 @@ export const posts: BlogPost[] = [
     excerpt:
       "Show prep differs from a standard detail because judges and cameras pick up defects that stay invisible in daily driving. What show prep involves, how to time it, and how classics differ.",
     date: "2026-10-15",
-    author: "Royal Rinse",
+    author: "Andre",
+    authorSlug: "andre",
+    dateModified: "2026-12-09",
     coverImage: photo("wheel-detail-2.jpeg"),
     coverAlt:
       "Silver Corvette with gloss black wheels and red brake calipers after a detail, the level of finish car show prep in Temecula and Riverside County aims for",
@@ -2204,6 +2237,8 @@ export const posts: BlogPost[] = [
     ],
   },
 ];
+
+export const posts: BlogPost[] = [...guidePosts, ...corePosts];
 
 /** Newest first. The index and any \"latest post\" surface should use this. */
 export const sortedPosts: BlogPost[] = [...posts].sort((a, b) =>

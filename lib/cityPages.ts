@@ -28,6 +28,9 @@
  */
 
 import { allGalleryImages, type GalleryImage } from "@/lib/gallery";
+import { cityEnrichment, localCityPages } from "@/lib/localCityPages";
+
+export type CityFaq = { question: string; answer: string };
 
 export type CityPage = {
   slug: string;
@@ -35,17 +38,28 @@ export type CityPage = {
   subhead: string;
   /** Filename in the gallery; distinct per city. */
   coverFile: string;
+  /** 40-60 word direct answer. Rendered before the longer intro. */
+  answer?: string;
   /** 2–3 unique intro paragraphs. */
   intro: string[];
   /** The local angle: which services matter most here, and why. */
   angleHeading: string;
   angleBody: string;
+  /** Neighborhoods and landmarks, written out, not a swapped city name. */
+  neighborhoods?: string[];
+  /** Local conditions that change the work. */
+  conditions?: string;
+  /** Unused. City pages name both technicians from lib/team.ts. */
+  technicianSlug?: "andre" | "luna";
+  technicianNote?: string;
   /** One-line framing above the services grid. */
   servicesIntro: string;
   /** The "we serve X and come to you" line in the CTA band. */
   ctaLine: string;
   /** Unique meta description with local keywords. */
   metaDescription: string;
+  neighbors?: string[];
+  faqs?: CityFaq[];
 };
 
 export const cityPages: CityPage[] = [
@@ -206,7 +220,12 @@ export const cityPages: CityPage[] = [
 ];
 
 export function getCityPage(slug: string): CityPage | undefined {
-  return cityPages.find((page) => page.slug === slug);
+  const page =
+    cityPages.find((item) => item.slug === slug) ??
+    localCityPages.find((item) => item.slug === slug);
+  if (!page) return undefined;
+  const extra = cityEnrichment[slug];
+  return extra ? { ...page, ...extra } : page;
 }
 
 /** Resolves a city page's cover to a real gallery image (with intrinsic dims). */

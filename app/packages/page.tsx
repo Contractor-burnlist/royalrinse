@@ -113,7 +113,7 @@ function TierCard({ tier, rank }: { tier: (typeof tiers)[number]; rank: number }
           aria-hidden="true"
           fill
           loading="lazy"
-          quality={85}
+          quality={75}
           sizes="(min-width: 1024px) 680px, 100vw"
           className="object-cover object-center motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-motion-safe:hover:scale-105"
         />
@@ -292,7 +292,7 @@ export default function PackagesPage() {
           aria-hidden="true"
           fill
           priority
-          quality={85}
+          quality={75}
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -313,7 +313,7 @@ export default function PackagesPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-chrome">
             From an essential refresh to a full showroom reset, pick the level
-            that fits. We come to you across Riverside &amp; San Diego County.
+            that fits. We come to you across Riverside, San Bernardino, and San Diego counties.
           </p>
           <TrustLine className="mt-6 !justify-start" />
         </Container>
@@ -356,7 +356,7 @@ export default function PackagesPage() {
                 aria-hidden="true"
                 fill
                 loading="lazy"
-                quality={85}
+                quality={75}
                 sizes="(min-width: 1024px) 560px, 100vw"
                 className="object-cover object-center motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-motion-safe:hover:scale-105"
               />
@@ -423,7 +423,7 @@ export default function PackagesPage() {
                 alt={packagesAddOnsPhoto.alt}
                 fill
                 loading="lazy"
-                quality={85}
+                quality={75}
                 sizes="(min-width: 1024px) 560px, 100vw"
                 className="object-cover object-[center_62%] motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-motion-safe:hover:scale-105"
               />

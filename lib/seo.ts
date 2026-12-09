@@ -5,25 +5,23 @@
  */
 
 import type { Metadata } from "next";
+import { HCP_BOOKING_URL } from "@/lib/hcp";
+import { cities, sanBernardinoCityNames } from "@/lib/serviceAreas";
+import { serviceDetails } from "@/lib/services";
 import {
-  AGGREGATE_RATING,
   FACEBOOK_URL,
   GOOGLE_MAPS_URL,
   GOOGLE_PLACE_ID,
   INSTAGRAM_URL,
   OPENING_HOURS,
-  PHONE_TEL,
+  PHONE_SCHEMA,
   PRICE_RANGE,
+  SERVICE_AREA_COUNTIES,
   SERVICE_AREA_LINE,
   THUMBTACK_URL,
   site,
 } from "@/lib/site";
-import { priorityCities, secondaryCities } from "@/lib/serviceAreas";
-import { serviceDetails } from "@/lib/services";
 import { absoluteUrl, PRODUCTION_URL, siteUrl } from "@/lib/url";
-
-/** E.164 phone for schema (tel: constant carries the same digits). */
-const PHONE_E164 = PHONE_TEL.replace("tel:", "");
 
 /** Logo + a default social image, both absolute. */
 export const LOGO_URL = absoluteUrl("/royal-logo.jpeg");
@@ -32,20 +30,58 @@ export const LOGO_URL = absoluteUrl("/royal-logo.jpeg");
 export const BUSINESS_ID = `${siteUrl}/#business`;
 const ORGANIZATION_ID = `${siteUrl}/#organization`;
 
+const cityServed = (name: string) => ({ "@type": "City" as const, name: `${name}, CA` });
+
+const countyServed = SERVICE_AREA_COUNTIES.map((name) => ({
+  "@type": "AdministrativeArea" as const,
+  name,
+}));
+
 /**
- * areaServed, in PRIORITY order: the five priority cities, then the two
- * counties, then every secondary city. Order signals emphasis.
+ * One service-area list for the whole site. City pages name their own city.
+ * They do not publish a different business-level areaServed.
  */
-export const AREA_SERVED_PRIMARY = [
-  ...priorityCities.map((city) => ({ "@type": "City", name: `${city.name}, CA` })),
-  { "@type": "AdministrativeArea", name: "Riverside County, CA" },
-  { "@type": "AdministrativeArea", name: "San Diego County, CA" },
+export const AREA_SERVED = [
+  ...cities.map((city) => cityServed(city.name)),
+  ...sanBernardinoCityNames.map((name) => cityServed(name)),
+  ...countyServed,
 ];
 
-export const AREA_SERVED = [
-  ...AREA_SERVED_PRIMARY,
-  ...secondaryCities.map((city) => ({ "@type": "City", name: `${city.name}, CA` })),
-];
+/** Alias kept so existing imports stay valid. Same list, every page. */
+export const AREA_SERVED_PRIMARY = AREA_SERVED;
+
+export const CATALOG_ID = `${absoluteUrl("/services")}#catalog`;
+
+export function faqJsonLd(faqs: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+}
+
+export function offerCatalogJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    "@id": CATALOG_ID,
+    name: "Mobile auto detailing services",
+    itemListElement: [
+      ...serviceDetails.map((detail) => ({
+        "@type": "Offer",
+        itemOffered: { "@id": `${absoluteUrl(`/services/${detail.slug}`)}#service` },
+      })),
+      {
+        "@type": "Offer",
+        itemOffered: { "@id": `${absoluteUrl("/fleet")}#service` },
+      },
+    ],
+  };
+}
 
 /** What the business is expert in, for entity resolution. */
 const KNOWS_ABOUT = [
@@ -53,18 +89,16 @@ const KNOWS_ABOUT = [
   "Ceramic coating",
   "Paint correction",
   "Interior detailing",
+  "Engine bay cleaning",
+  "Fleet detailing",
   "Exotic car detailing",
   "Luxury car detailing",
   "Classic car care",
   "Deionized water washing",
 ];
 
-/** Reference to the business node, for `provider` on Service schema. */
-export const PROVIDER_REF = {
-  "@type": "AutoWash",
-  "@id": BUSINESS_ID,
-  name: site.legalName,
-};
+/** Reference to the one business node. Do not repeat name, phone, or areaServed. */
+export const PROVIDER_REF = { "@id": BUSINESS_ID };
 
 /**
  * BreadcrumbList JSON-LD. Pass the trail BELOW the homepage; Home is added
@@ -155,36 +189,35 @@ export function siteJsonLd() {
   const businessId = BUSINESS_ID;
 
   const business: Record<string, unknown> = {
-    // "AutoDetailing" is not a schema.org type and fails validation.
-    // AutoWash (AutomotiveBusiness > LocalBusiness) is the closest real one.
-    "@type": ["AutoWash", "LocalBusiness"],
+    // AutomotiveBusiness is the primary type. AutoWash is included because
+    // the company holds a California DLSE car wash registration and the work
+    // includes washing. No street address: customers are served at their
+    // own home or office.
+    "@type": ["AutomotiveBusiness", "AutoWash"],
     "@id": businessId,
     name: site.legalName,
     url: siteUrl,
-    telephone: PHONE_E164,
+    telephone: PHONE_SCHEMA,
     email: site.email,
-    image: LOGO_URL,
+    image: absoluteUrl("/opengraph-image"),
     logo: LOGO_URL,
     priceRange: PRICE_RANGE,
-    description: `Royal Rinse Mobile Detailing is a mobile auto detailing company based in Menifee, California, serving Menifee, Temecula, Murrieta, Riverside, San Diego and the surrounding areas of ${SERVICE_AREA_LINE}. Licensed, insured, and bonded. We come to your home or office.`,
+    description: `Mobile auto detailing based in Menifee, California. Self-contained vans with their own water and power and a deionized water rinse. Interior and exterior detailing, ceramic coating, paint correction, engine bay cleaning, and RV and fleet detailing at your home or office across ${SERVICE_AREA_LINE}.`,
     slogan: site.tagline,
     knowsAbout: KNOWS_ABOUT,
     parentOrganization: { "@id": ORGANIZATION_ID },
-    // Service-area business: no public storefront, so region only (no street).
     address: {
       "@type": "PostalAddress",
       addressLocality: "Menifee",
       addressRegion: "CA",
       addressCountry: "US",
     },
-    // Priority order: the five priority cities, the two counties, then the
-    // secondary cities. See AREA_SERVED above.
     areaServed: AREA_SERVED,
     hasMap: GOOGLE_MAPS_URL,
     sameAs: [GOOGLE_MAPS_URL, FACEBOOK_URL, INSTAGRAM_URL, THUMBTACK_URL],
     identifier: {
       "@type": "PropertyValue",
-      propertyID: "CA DLSE license",
+      propertyID: "California DLSE Car Wash Registration",
       value: site.licenseNumber,
     },
     openingHoursSpecification: [
@@ -195,40 +228,18 @@ export function siteJsonLd() {
         closes: OPENING_HOURS.closes,
       },
     ],
-    // One Service per service page, each with its own areaServed.
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Mobile auto detailing services",
-      itemListElement: serviceDetails.map((detail) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          "@id": `${absoluteUrl(`/services/${detail.slug}`)}#service`,
-          name: detail.name,
-          serviceType: detail.name,
-          description: detail.intro,
-          url: absoluteUrl(`/services/${detail.slug}`),
-          areaServed: AREA_SERVED_PRIMARY,
-          provider: { "@id": businessId },
-        },
-      })),
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: HCP_BOOKING_URL,
+      name: "Book a mobile detail",
     },
-    // Ties the profile to its Google Place for entity disambiguation.
+    hasOfferCatalog: { "@id": CATALOG_ID },
     additionalProperty: {
       "@type": "PropertyValue",
       propertyID: "Google Place ID",
       value: GOOGLE_PLACE_ID,
     },
   };
-
-  // Only publish a rating once the real GBP numbers are filled in.
-  if (AGGREGATE_RATING) {
-    business.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: AGGREGATE_RATING.ratingValue,
-      reviewCount: AGGREGATE_RATING.reviewCount,
-    };
-  }
 
   return {
     "@context": "https://schema.org",
@@ -248,10 +259,10 @@ export function siteJsonLd() {
         },
         image: LOGO_URL,
         email: site.email,
-        telephone: PHONE_E164,
+        telephone: PHONE_SCHEMA,
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: PHONE_E164,
+          telephone: PHONE_SCHEMA,
           contactType: "customer service",
           areaServed: "US-CA",
           availableLanguage: "English",
@@ -263,7 +274,7 @@ export function siteJsonLd() {
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
         name: site.legalName,
-        publisher: { "@id": ORGANIZATION_ID },
+        publisher: { "@id": businessId },
       },
     ],
   };

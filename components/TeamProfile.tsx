@@ -41,7 +41,7 @@ export function TeamPhoto({
           alt={`${member.name}, ${member.role.toLowerCase()} at ${site.legalName}`}
           fill
           loading="lazy"
-          quality={85}
+          quality={75}
           sizes={sizes}
           className={`${styles.image} object-cover`}
           style={{ objectPosition: focus, transformOrigin: focus }}

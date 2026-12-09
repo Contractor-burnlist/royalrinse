@@ -6,11 +6,13 @@
 
 import {
   ceramicCoating,
+  engineBayCleaning,
   maintenancePlan,
+  paintCorrection,
   rvDetailing,
   tiers,
 } from "@/lib/services";
-import { counties, featuredCities } from "@/lib/serviceAreas";
+import { navCities } from "@/lib/serviceAreas";
 
 export type NavMenuLink = { label: string; href: string };
 
@@ -60,6 +62,8 @@ export const servicesMenu: NavMenuConfig = {
       links: [
         // Add-Ons has no detail page — it links to the section on /services.
         { label: "Add-Ons", href: "/services#add-ons" },
+        { label: paintCorrection.name, href: `/services/${paintCorrection.slug}` },
+        { label: engineBayCleaning.name, href: `/services/${engineBayCleaning.slug}` },
         { label: maintenancePlan.name, href: `/services/${maintenancePlan.slug}` },
         { label: rvDetailing.name, href: `/services/${rvDetailing.slug}` },
         { label: "Fleet & Commercial", href: "/fleet" },
@@ -84,13 +88,30 @@ export const serviceAreaMenu: NavMenuConfig = {
   label: "Service Area",
   ariaLabel: "Service Area",
   href: "/service-area",
-  panelWidth: "narrow",
-  // Group the six featured cities by county (Riverside, then San Diego).
-  groups: counties.map((county) => ({
-    label: `${county} County`,
-    links: featuredCities
-      .filter((city) => city.county === county)
-      .map((city) => ({ label: city.name, href: `/service-area/${city.slug}` })),
-  })),
+  panelWidth: "wide",
+  groups: [
+    {
+      label: "Riverside County",
+      columns: 2,
+      links: navCities
+        .filter((city) => city.county === "Riverside")
+        .map((city) => ({ label: city.name, href: `/service-area/${city.slug}` })),
+    },
+    {
+      label: "San Diego County",
+      links: navCities
+        .filter((city) => city.county === "San Diego")
+        .map((city) => ({ label: city.name, href: `/service-area/${city.slug}` })),
+    },
+    {
+      label: "San Bernardino County",
+      links: [
+        {
+          label: "Fontana, Rialto, Redlands and more",
+          href: "/service-area#san-bernardino",
+        },
+      ],
+    },
+  ],
   footer: { label: "View all areas →", href: "/service-area" },
 };

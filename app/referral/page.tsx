@@ -82,7 +82,7 @@ export default function ReferralPage() {
             alt="Cream Ferrari with a deep gloss finish after a Royal Rinse mobile detail at a Southern California home"
             fill
             priority
-            quality={85}
+            quality={75}
             sizes="100vw"
             className="object-cover object-[62%_58%]"
           />
@@ -217,7 +217,7 @@ export default function ReferralPage() {
               src={bandPhoto.src}
               alt=""
               fill
-              quality={85}
+              quality={75}
               sizes="100vw"
               className="object-cover object-[50%_55%]"
             />

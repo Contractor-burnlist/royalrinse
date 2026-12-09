@@ -12,7 +12,7 @@ import { Gold } from "@/components/Gold";
 export const metadata: Metadata = buildMetadata({
   title: "Car Detailing Blog | Royal Rinse Mobile Detailing",
   description:
-    "Detailing advice from Royal Rinse: ceramic coating, paint correction and mobile detailing tips for drivers across Riverside & San Diego County.",
+    "Detailing advice from Royal Rinse: ceramic coating, paint correction and mobile detailing tips for drivers across Riverside, San Bernardino, and San Diego counties.",
   path: "/blog",
 });
 

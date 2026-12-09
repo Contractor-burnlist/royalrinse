@@ -61,8 +61,6 @@ export type FeatureVehicle = {
   interior: GalleryImage[];
 };
 
-const AREA = "Riverside & San Diego County";
-
 /**
  * ORDER MATTERS. This array is the head of allGalleryImages, which is both the
  * /gallery masonry order and the hero carousel slide order. vehicle-4 sits
@@ -76,21 +74,21 @@ export const featureVehicles: FeatureVehicle[] = [
     exterior: [
       {
         src: "/royal-feature/ferrari-hero.jpeg",
-        alt: `Mobile car detailing in ${AREA}, sports car with a mirror-gloss paint finish after a full exterior detail`,
+        alt: `Mobile car detailing, sports car with a mirror-gloss paint finish after a full exterior detail`,
         width: 1024,
         height: 768,
         category: "Exotic",
       },
       {
         src: "/royal-feature/ferrari-hero-2.jpeg",
-        alt: `Mobile car detailing in ${AREA}, sports car detailed on site, paintwork polished to a deep reflective shine`,
+        alt: `Mobile car detailing, sports car detailed on site, paintwork polished to a deep reflective shine`,
         width: 3840,
         height: 5120,
         category: "Exotic",
       },
       {
         src: "/royal-feature/ferrari-hero-3.jpeg",
-        alt: `Exterior car detailing in ${AREA}, sports car with cleaned wheels and gloss-finished bodywork`,
+        alt: `Exterior car detailing, sports car with cleaned wheels and gloss-finished bodywork`,
         width: 3840,
         height: 5120,
         category: "Exotic",
@@ -104,7 +102,7 @@ export const featureVehicles: FeatureVehicle[] = [
     exterior: [
       {
         src: "/royal-feature/tesla-2.jpeg",
-        alt: `Mobile car detailing in ${AREA}, electric SUV with a streak-free gloss finish, detailed on the customer's street`,
+        alt: `Mobile car detailing, electric SUV with a streak-free gloss finish, detailed on the customer's street`,
         width: 2921,
         height: 2958,
         category: "SUVs",
@@ -113,7 +111,7 @@ export const featureVehicles: FeatureVehicle[] = [
     interior: [
       {
         src: "/royal-feature/tesla-1.jpeg",
-        alt: `Interior car detailing in ${AREA}, electric SUV cabin with cleaned white leather seats, dashboard, and door sill`,
+        alt: `Interior car detailing, electric SUV cabin with cleaned white leather seats, dashboard, and door sill`,
         width: 3840,
         height: 5120,
         category: "Interiors",
@@ -126,14 +124,14 @@ export const featureVehicles: FeatureVehicle[] = [
     exterior: [
       {
         src: "/royal-feature/vehicle-1-ext-1.jpg",
-        alt: `Mobile car detailing in ${AREA}, sports car with a polished gloss finish, detailed in a residential driveway`,
+        alt: `Mobile car detailing, sports car with a polished gloss finish, detailed in a residential driveway`,
         width: 576,
         height: 1024,
         category: "Exotic",
       },
       {
         src: "/royal-feature/vehicle-1-ext-2.jpg",
-        alt: `Mobile car detailing in ${AREA}, freshly detailed sports car beside the Royal Rinse mobile detailing van`,
+        alt: `Mobile car detailing, freshly detailed sports car beside the Royal Rinse mobile detailing van`,
         width: 576,
         height: 1024,
         category: "Exotic",
@@ -147,21 +145,21 @@ export const featureVehicles: FeatureVehicle[] = [
     exterior: [
       {
         src: "/royal-feature/vehicle-2-ext-1.jpg",
-        alt: `Exterior car detailing in ${AREA}, sports car with a deep gloss finish after a full exterior detail`,
+        alt: `Exterior car detailing, sports car with a deep gloss finish after a full exterior detail`,
         width: 900,
         height: 1600,
         category: "Exotic",
       },
       {
         src: "/royal-feature/vehicle-2-ext-2.jpg",
-        alt: `Mobile auto detailing in ${AREA}, sports car detailed on site with the Royal Rinse van in the background`,
+        alt: `Mobile auto detailing, sports car detailed on site with the Royal Rinse van in the background`,
         width: 900,
         height: 1600,
         category: "Exotic",
       },
       {
         src: "/royal-feature/vehicle-2-ext-3.jpg",
-        alt: `Wheel and paint detailing in ${AREA}, close-up of a cleaned wheel and reflective paintwork`,
+        alt: `Wheel and paint detailing, close-up of a cleaned wheel and reflective paintwork`,
         width: 900,
         height: 1600,
         category: "Exotic",
@@ -170,7 +168,7 @@ export const featureVehicles: FeatureVehicle[] = [
     interior: [
       {
         src: "/royal-feature/vehicle-2-int-1.jpg",
-        alt: `Interior car detailing in ${AREA}, cleaned cabin with detailed seats, dashboard, and door sill`,
+        alt: `Interior car detailing, cleaned cabin with detailed seats, dashboard, and door sill`,
         width: 900,
         height: 1600,
         category: "Interiors",
@@ -184,7 +182,7 @@ export const featureVehicles: FeatureVehicle[] = [
     interior: [
       {
         src: "/royal-feature/vehicle-3-int-1.jpg",
-        alt: `Interior car detailing in ${AREA}, cleaned cabin with two-tone leather seats, steering wheel, and centre console`,
+        alt: `Interior car detailing, cleaned cabin with two-tone leather seats, steering wheel, and centre console`,
         width: 1024,
         height: 683,
         category: "Interiors",
@@ -209,21 +207,21 @@ export const featureVehicles: FeatureVehicle[] = [
     exterior: [
       {
         src: "/royal-feature/corvette-c2-1.jpeg",
-        alt: `Classic car detailing in ${AREA}, classic sports coupe with a mirror-gloss finish and polished chrome wire wheels, detailed in a residential driveway`,
+        alt: `Classic car detailing, classic sports coupe with a mirror-gloss finish and polished chrome wire wheels, detailed in a residential driveway`,
         width: 576,
         height: 1024,
         category: "Exotic",
       },
       {
         src: "/royal-feature/corvette-c2-2.jpeg",
-        alt: `Classic car detailing in ${AREA}, rear three-quarter view of a classic sports coupe with deep gloss paint and whitewall tires after a full exterior detail`,
+        alt: `Classic car detailing, rear three-quarter view of a classic sports coupe with deep gloss paint and whitewall tires after a full exterior detail`,
         width: 576,
         height: 1024,
         category: "Exotic",
       },
       {
         src: "/royal-feature/corvette-c2-3.jpeg",
-        alt: `Classic car detailing in ${AREA}, classic sports coupe detailed on site beside the Royal Rinse mobile detailing rig`,
+        alt: `Classic car detailing, classic sports coupe detailed on site beside the Royal Rinse mobile detailing rig`,
         width: 576,
         height: 1024,
         category: "Exotic",
@@ -236,91 +234,91 @@ export const featureVehicles: FeatureVehicle[] = [
 export const exteriorGallery: GalleryImage[] = [
   {
     src: "/royal-exterior/exterior-1.jpg",
-    alt: `Exterior car detailing in ${AREA}, classic car with polished chrome trim and a mirror-gloss paint finish`,
+    alt: `Exterior car detailing, classic car with polished chrome trim and a mirror-gloss paint finish`,
     width: 900,
     height: 1600,
     category: "Exotic",
   },
   {
     src: "/royal-exterior/exterior-2.jpg",
-    alt: `Exterior truck detailing in ${AREA}, lifted pickup truck with off-road wheels, detailed in a driveway`,
+    alt: `Exterior truck detailing, lifted pickup truck with off-road wheels, detailed in a driveway`,
     width: 576,
     height: 1024,
     category: "Trucks",
   },
   {
     src: "/royal-exterior/exterior-3.jpg",
-    alt: `Exterior truck detailing in ${AREA}, lifted pickup truck with a roof light bar after a full exterior detail`,
+    alt: `Exterior truck detailing, lifted pickup truck with a roof light bar after a full exterior detail`,
     width: 576,
     height: 1024,
     category: "Trucks",
   },
   {
     src: "/royal-exterior/exterior-4.jpg",
-    alt: `Exterior truck detailing in ${AREA}, pickup truck with a deep gloss finish and polished chrome grille`,
+    alt: `Exterior truck detailing, pickup truck with a deep gloss finish and polished chrome grille`,
     width: 900,
     height: 1600,
     category: "Trucks",
   },
   {
     src: "/royal-feature/royal-truck-1.jpeg",
-    alt: `Mobile detailing in ${AREA}, the Royal Rinse mobile detailing truck, washed and detailed`,
+    alt: `Mobile detailing, the Royal Rinse mobile detailing truck, washed and detailed`,
     width: 2268,
     height: 4032,
     category: "Trucks",
   },
   {
     src: "/royal-feature/royal-truck-tire-1.jpeg",
-    alt: `Wheel and tire detailing in ${AREA}, close-up of a cleaned truck wheel with dressed tire sidewall`,
+    alt: `Wheel and tire detailing, close-up of a cleaned truck wheel with dressed tire sidewall`,
     width: 2268,
     height: 4032,
     category: "Trucks",
   },
   {
     src: "/royal-exterior/suv-exterior-1.jpeg",
-    alt: `SUV mobile detailing in ${AREA}, full-size SUV with a deep gloss finish after a full exterior detail`,
+    alt: `SUV mobile detailing, full-size SUV with a deep gloss finish after a full exterior detail`,
     width: 720,
     height: 1280,
     category: "SUVs",
   },
   {
     src: "/royal-exterior/ford-bronco-1.jpeg",
-    alt: `SUV mobile detailing in ${AREA}, off-road SUV with cleaned wheels and detailed bodywork in a driveway`,
+    alt: `SUV mobile detailing, off-road SUV with cleaned wheels and detailed bodywork in a driveway`,
     width: 768,
     height: 1024,
     category: "SUVs",
   },
   {
     src: "/royal-exterior/sprinter-van-1.jpeg",
-    alt: `Van mobile detailing in ${AREA}, high-roof cargo van detailed on site, cleaned rear doors and wheels`,
+    alt: `Van mobile detailing, high-roof cargo van detailed on site, cleaned rear doors and wheels`,
     width: 576,
     height: 1024,
     category: "Vans",
   },
   {
     src: "/royal-exterior/sprinter-van-2.jpeg",
-    alt: `Van mobile detailing in ${AREA}, high-roof passenger van with a washed and glossed exterior`,
+    alt: `Van mobile detailing, high-roof passenger van with a washed and glossed exterior`,
     width: 576,
     height: 1024,
     category: "Vans",
   },
   {
     src: "/royal-exterior/ferrari-exterior-1.jpeg",
-    alt: `Exotic car exterior detailing in ${AREA}, sports car with a deep gloss finish after a full exterior detail`,
+    alt: `Exotic car exterior detailing, sports car with a deep gloss finish after a full exterior detail`,
     width: 900,
     height: 1600,
     category: "Exotic",
   },
   {
     src: "/royal-exterior/suv-exterior-2.jpeg",
-    alt: `SUV mobile detailing in ${AREA}, off-road SUV with a clean gloss finish and detailed wheels`,
+    alt: `SUV mobile detailing, off-road SUV with a clean gloss finish and detailed wheels`,
     width: 1200,
     height: 1600,
     category: "SUVs",
   },
   {
     src: "/royal-feature/white-porsche-1.jpeg",
-    alt: `Mobile car detailing in ${AREA}, white sports coupe with a gloss finish, detailed in a residential driveway`,
+    alt: `Mobile car detailing, white sports coupe with a gloss finish, detailed in a residential driveway`,
     width: 2268,
     height: 4032,
     category: "Exotic",
@@ -329,7 +327,7 @@ export const exteriorGallery: GalleryImage[] = [
   // frame behind the car. 768px wide — keep it in slots of ~384px or less.
   {
     src: "/royal-feature/mobile-rig-1.jpeg",
-    alt: `Mobile detailing service at a customer's home in ${AREA}, electric SUV detailed in the driveway beside the stocked Royal Rinse van`,
+    alt: `Mobile detailing service at a customer's home, electric SUV detailed in the driveway beside the stocked Royal Rinse van`,
     width: 768,
     height: 1024,
     category: "SUVs",
@@ -344,35 +342,35 @@ export const exteriorGallery: GalleryImage[] = [
 export const detailGallery: GalleryImage[] = [
   {
     src: "/royal-feature/wheel-detail-1.jpeg",
-    alt: `Wheel and rim detailing in ${AREA}, gloss black wheel with a cleaned and dressed tire`,
+    alt: `Wheel and rim detailing, gloss black wheel with a cleaned and dressed tire`,
     width: 2268,
     height: 4032,
     category: "Details",
   },
   {
     src: "/royal-feature/wheel-detail-2.jpeg",
-    alt: `Wheel and tire detailing in ${AREA}, cleaned black wheel and dressed tire on a sports car`,
+    alt: `Wheel and tire detailing, cleaned black wheel and dressed tire on a sports car`,
     width: 2268,
     height: 4032,
     category: "Details",
   },
   {
     src: "/royal-feature/wheel-detail-3.jpeg",
-    alt: `Wheel and rim detailing in ${AREA}, cleaned silver wheel and glossy paintwork on a sports coupe`,
+    alt: `Wheel and rim detailing, cleaned silver wheel and glossy paintwork on a sports coupe`,
     width: 2268,
     height: 4032,
     category: "Details",
   },
   {
     src: "/royal-feature/engine-bay-1.jpeg",
-    alt: `Engine bay cleaning in ${AREA}, degreased and dressed engine bay under an open hood`,
+    alt: `Engine bay cleaning, degreased and dressed engine bay under an open hood`,
     width: 2268,
     height: 4032,
     category: "Details",
   },
   {
     src: "/royal-feature/engine-bay-2.jpeg",
-    alt: `Engine bay cleaning in ${AREA}, cleaned engine bay with dressed plastics and hoses`,
+    alt: `Engine bay cleaning, cleaned engine bay with dressed plastics and hoses`,
     width: 2268,
     height: 4032,
     category: "Details",
@@ -392,14 +390,14 @@ export const detailGallery: GalleryImage[] = [
 export const sedanInteriorShots: GalleryImage[] = [
   {
     src: "/royal-interior/sedan-interior-front-seats.jpg",
-    alt: `Interior car detailing in ${AREA}, sedan cabin with cleaned cloth front seats, center console, and floor mats`,
+    alt: `Interior car detailing, sedan cabin with cleaned cloth front seats, center console, and floor mats`,
     width: 1080,
     height: 1350,
     category: "Interiors",
   },
   {
     src: "/royal-interior/sedan-interior-console.jpg",
-    alt: `Interior car detailing in ${AREA}, sedan center console with cleaned cupholders, shifter, and armrest`,
+    alt: `Interior car detailing, sedan center console with cleaned cupholders, shifter, and armrest`,
     width: 1080,
     height: 1350,
     category: "Interiors",
@@ -415,49 +413,49 @@ export const royalInteriorGallery: GalleryImage[] = [
   ...sedanInteriorShots,
   {
     src: "/royal-interior/benz-interior.jpeg",
-    alt: `Interior car detailing in ${AREA}, luxury sedan cabin with cleaned cream leather seats, dashboard, and wood trim`,
+    alt: `Interior car detailing, luxury sedan cabin with cleaned cream leather seats, dashboard, and wood trim`,
     width: 900,
     height: 1600,
     category: "Interiors",
   },
   {
     src: "/royal-interior/classic-interior.jpeg",
-    alt: `Interior car detailing in ${AREA}, classic car cabin with red and white upholstery, cleaned dashboard and steering wheel`,
+    alt: `Interior car detailing, classic car cabin with red and white upholstery, cleaned dashboard and steering wheel`,
     width: 900,
     height: 1600,
     category: "Interiors",
   },
   {
     src: "/royal-interior/classic-interior-2.jpeg",
-    alt: `Interior car detailing in ${AREA}, classic car rear bench seat and carpets after a full interior clean`,
+    alt: `Interior car detailing, classic car rear bench seat and carpets after a full interior clean`,
     width: 900,
     height: 1600,
     category: "Interiors",
   },
   {
     src: "/royal-interior/porsche-interiors.jpeg",
-    alt: `Interior car detailing in ${AREA}, SUV cabin with cleaned tan leather seats, centre console, and floor mats`,
+    alt: `Interior car detailing, SUV cabin with cleaned tan leather seats, centre console, and floor mats`,
     width: 900,
     height: 1600,
     category: "Interiors",
   },
   {
     src: "/royal-interior/porsche-interiors-2.jpeg",
-    alt: `Interior car detailing in ${AREA}, detailed SUV dashboard, vents, and front seats in tan leather`,
+    alt: `Interior car detailing, detailed SUV dashboard, vents, and front seats in tan leather`,
     width: 900,
     height: 1600,
     category: "Interiors",
   },
   {
     src: "/royal-interior/porsche-interiors-3.jpeg",
-    alt: `Interior car detailing in ${AREA}, SUV rear seats and footwells cleaned and conditioned`,
+    alt: `Interior car detailing, SUV rear seats and footwells cleaned and conditioned`,
     width: 900,
     height: 1600,
     category: "Interiors",
   },
   {
     src: "/royal-interior/suv-interior-2.jpeg",
-    alt: `Interior car detailing in ${AREA}, SUV cabin with cleaned black leather seats, dashboard, and steering wheel`,
+    alt: `Interior car detailing, SUV cabin with cleaned black leather seats, dashboard, and steering wheel`,
     width: 720,
     height: 1280,
     category: "Interiors",
@@ -495,7 +493,7 @@ export type BeforeAfterPair = {
  */
 const headlightBefore1: GalleryImage = {
   src: "/royal-feature/pickup-headlight-before-1.jpg",
-  alt: `Headlight restoration in ${AREA}, pickup truck headlight before restoration, yellowed and hazy lens`,
+  alt: `Headlight restoration, pickup truck headlight before restoration, yellowed and hazy lens`,
   width: 1080,
   height: 1350,
   category: "Trucks",
@@ -503,7 +501,7 @@ const headlightBefore1: GalleryImage = {
 
 const headlightAfter1: GalleryImage = {
   src: "/royal-feature/pickup-headlight-after-1.jpg",
-  alt: `Headlight restoration in ${AREA}, pickup truck headlight after restoration, lens clear`,
+  alt: `Headlight restoration, pickup truck headlight after restoration, lens clear`,
   width: 1080,
   height: 1350,
   category: "Trucks",
@@ -511,7 +509,7 @@ const headlightAfter1: GalleryImage = {
 
 const headlightBefore2: GalleryImage = {
   src: "/royal-feature/pickup-headlight-before-2.jpg",
-  alt: `Headlight restoration in ${AREA}, second view of a pickup truck headlight before restoration, oxidized hazy lens`,
+  alt: `Headlight restoration, second view of a pickup truck headlight before restoration, oxidized hazy lens`,
   width: 1080,
   height: 1350,
   category: "Trucks",
@@ -519,7 +517,7 @@ const headlightBefore2: GalleryImage = {
 
 const headlightAfter2: GalleryImage = {
   src: "/royal-feature/pickup-headlight-after-2.jpg",
-  alt: `Headlight restoration in ${AREA}, second view of a pickup truck headlight after restoration, lens clear`,
+  alt: `Headlight restoration, second view of a pickup truck headlight after restoration, lens clear`,
   width: 1080,
   height: 1350,
   category: "Trucks",

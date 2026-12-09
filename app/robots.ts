@@ -7,6 +7,8 @@ import { absoluteUrl, siteUrl } from "@/lib/url";
  * and citing this site. Do not add Disallow rules for them.
  */
 const AI_CRAWLERS = [
+  "Googlebot",
+  "Bingbot",
   "GPTBot",
   "OAI-SearchBot",
   "ChatGPT-User",
@@ -24,8 +26,8 @@ const AI_CRAWLERS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
-      { userAgent: AI_CRAWLERS, allow: "/" },
+      { userAgent: "*", allow: "/", disallow: "/ops" },
+      { userAgent: AI_CRAWLERS, allow: "/", disallow: "/ops" },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),
     host: siteUrl,

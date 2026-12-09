@@ -84,7 +84,7 @@ const finePrint = [
 ];
 
 const takeaways = [
-  "Royal Rinse sells gift cards for mobile auto detailing in Menifee, Temecula, and across Riverside County and San Diego County.",
+  "Royal Rinse sells gift cards for mobile auto detailing in Menifee, Temecula, and across Riverside County, San Bernardino County, and San Diego County.",
   "A gift card can be issued for any amount and applies toward any service.",
   "Gift cards do not expire.",
   "To buy one, call, text, or email with the amount and the recipient's name.",
@@ -139,7 +139,7 @@ export default function GiftCardsPage() {
             alt="Cream Ferrari with a deep gloss finish after a Royal Rinse mobile detail"
             fill
             priority
-            quality={85}
+            quality={75}
             sizes="100vw"
             className="object-cover object-[50%_55%]"
           />
@@ -190,7 +190,7 @@ export default function GiftCardsPage() {
         <div className="max-w-3xl">
           <p className="text-lg leading-relaxed text-ink sm:text-xl">
             Royal Rinse Mobile Detailing offers car detailing gift cards in
-            Menifee, Temecula, and across Riverside County and San Diego County,
+            Menifee, Temecula, and across Riverside County, San Bernardino County, and San Diego County,
             for any amount and any service, with no expiration.
           </p>
           <section
