@@ -1,3 +1,18 @@
+import { cities, sanBernardinoCityNames } from "@/lib/serviceAreas";
+
+/**
+ * Both technicians cover the same places: every city page, the San Bernardino
+ * County cities we travel to, and the three counties. This is service area,
+ * not a home address.
+ */
+export const technicianCoverage: string[] = [
+  "Riverside County",
+  "San Bernardino County",
+  "San Diego County",
+  ...cities.map((city) => city.name),
+  ...sanBernardinoCityNames,
+];
+
 /**
  * The technicians shown in "Meet the Team" on /about. Single source of truth:
  * the cards and the Person JSON-LD both read from this list.
@@ -11,7 +26,8 @@
  *   favoriteJob?:    string    one short labeled line
  *   quote?:          string    pull quote, no quote marks needed
  *
- * `covers` lists the areas a technician serves, never where they live.
+ * `covers` lists the areas a technician serves. Andre's bio is where we say
+ * he is based in Hemet. That is not repeated as a separate home field.
  * `photoFocus` is the CSS object-position for the 4:5 crop of their photo on
  * /about; `homePhotoFocus` is the one for the 3:2 crop on the homepage.
  */
@@ -45,8 +61,8 @@ export const team: TeamMember[] = [
     photoFocus: "86% 62%",
     homePhotoFocus: "86% 71%",
     since: "April 2026",
-    covers: ["Riverside", "Corona", "Moreno Valley", "Perris"],
-    bio: "Andre has been detailing cars professionally for years. He perfected his craft working on vehicles for other shops before putting his own name on the door with Royal Rinse. Every detail that leaves our vans is held to the standard he built over all those years.",
+    covers: technicianCoverage,
+    bio: "Andre has been detailing cars professionally for years. He perfected his craft working on vehicles for other shops before putting his own name on the door with Royal Rinse. He is based in Hemet. He and Luna cover the same cities across Riverside County, San Bernardino County, and San Diego County. Every detail that leaves our vans is held to the standard he built over all those years.",
     // yearsDetailing, specialties, certifications, favoriteJob, quote: leave out until Tim provides them
   },
   {
@@ -57,8 +73,8 @@ export const team: TeamMember[] = [
     photoFocus: "47% 45%",
     homePhotoFocus: "47% 64%",
     since: "August 2026",
-    covers: ["Temecula", "Murrieta", "Menifee", "Fallbrook"],
-    bio: "Luna is a seasoned detailer with years of hands-on experience behind her. She runs our second van and brings that same showroom standard to driveways across Southwest Riverside County and North San Diego County.",
+    covers: technicianCoverage,
+    bio: "Luna is a seasoned detailer with years of hands-on experience behind her. She runs our second van and brings that same showroom standard to every city Andre covers, across Riverside County, San Bernardino County, and San Diego County.",
   },
 ];
 

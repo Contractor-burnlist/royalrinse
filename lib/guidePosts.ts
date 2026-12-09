@@ -76,7 +76,7 @@ export const guidePosts: BlogPost[] = [
       { type: "h2", text: "6. Who does the work?" },
       {
         type: "p",
-        text: "Ask whether the company's own technicians do the detail. Ours do. [Andre](/about#andre) covers Riverside, Corona, Moreno Valley, and Perris. [Luna](/about#luna) covers Temecula, Murrieta, Menifee, and Fallbrook.",
+        text: "Ask whether the company's own technicians do the detail. Ours do. [Andre](/about#andre) and [Luna](/about#luna) both cover every city we serve in Riverside County, San Bernardino County, and San Diego County. Andre is based in Hemet.",
       },
       { type: "h2", text: "7. What does the coating warranty actually cover?" },
       {

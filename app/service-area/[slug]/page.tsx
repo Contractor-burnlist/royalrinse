@@ -279,11 +279,37 @@ function OwnerTodo({ note }: { note: string }) {
   );
 }
 
+function WhoCovers({ city }: { city: City }) {
+  return (
+    <Section className="!pb-0">
+      <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+        Who comes to {city.name}
+      </h2>
+      <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-muted">
+        Andre, our Founding Technician, and Luna, our Detail Technician, both cover{" "}
+        {city.name} and every other city we serve in Riverside County, San Bernardino
+        County, and San Diego County.
+        {city.slug === "hemet" || city.slug === "san-jacinto"
+          ? " Andre is based in Hemet."
+          : null}
+      </p>
+      <p className="mt-4 flex flex-wrap gap-4">
+        {team.map((member) => (
+          <Link
+            key={member.slug}
+            href={`/about#${member.slug}`}
+            className="text-sm font-semibold text-accent transition-colors hover:text-ink"
+          >
+            Meet {member.name}
+          </Link>
+        ))}
+      </p>
+    </Section>
+  );
+}
+
 function UniqueCityPage({ city, page }: { city: City; page: CityPage }) {
   const cover = cityCover(page);
-  const technician = page.technicianSlug
-    ? team.find((member) => member.slug === page.technicianSlug)
-    : undefined;
   const neighbors = (page.neighbors ?? [])
     .map((slug) => getCity(slug))
     .filter((item): item is City => Boolean(item));
@@ -376,24 +402,7 @@ function UniqueCityPage({ city, page }: { city: City; page: CityPage }) {
         </Section>
       ) : null}
 
-      {page.technicianNote ? (
-        <Section className="!pb-0">
-          <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            Who comes to {city.name}
-          </h2>
-          <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-muted">
-            {page.technicianNote}{" "}
-            {technician ? (
-              <Link
-                href={`/about#${technician.slug}`}
-                className="font-semibold text-accent transition-colors hover:text-ink"
-              >
-                Meet {technician.name}
-              </Link>
-            ) : null}
-          </p>
-        </Section>
-      ) : null}
+      <WhoCovers city={city} />
 
       <Section className="!pb-0">
         <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
@@ -489,6 +498,8 @@ function TemplatedCityPage({ city }: { city: City }) {
           <CityFactLine city={city} />
         </div>
       </Section>
+
+      <WhoCovers city={city} />
 
       <ServicesGrid
         intro={`Every Royal Rinse package is available in ${city.name}.`}

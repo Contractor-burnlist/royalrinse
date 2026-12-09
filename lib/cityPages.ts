@@ -49,7 +49,7 @@ export type CityPage = {
   neighborhoods?: string[];
   /** Local conditions that change the work. */
   conditions?: string;
-  /** Only when lib/team.ts lists this city in that technician's covers. */
+  /** Unused. City pages name both technicians from lib/team.ts. */
   technicianSlug?: "andre" | "luna";
   technicianNote?: string;
   /** One-line framing above the services grid. */

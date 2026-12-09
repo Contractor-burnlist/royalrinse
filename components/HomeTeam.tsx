@@ -15,7 +15,7 @@ function firstSentence(bio: string) {
 
 /**
  * A shorter technician card for the homepage: the wide 3:2 crop with the van,
- * the badge, name, role, the bio's first sentence and up to four areas. Same
+ * the badge, name, role, the bio's first sentence and the full coverage list. Same
  * frame, glow and hover zoom as the /about cards (TeamProfile.module.css).
  */
 function HomeTeamCard({ member }: { member: TeamMember }) {
@@ -50,7 +50,7 @@ function HomeTeamCard({ member }: { member: TeamMember }) {
       <p className="mt-4 text-base leading-relaxed text-muted">{firstSentence(member.bio)}</p>
 
       <div className="mt-auto pt-5">
-        <CoversChips covers={member.covers} max={4} />
+        <CoversChips covers={member.covers} />
       </div>
     </article>
   );

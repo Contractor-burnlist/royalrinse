@@ -16,7 +16,7 @@ export const localCityPages: CityPage[] = [
     subhead:
       "Valley heat, orchard dust, and long sunny afternoons. Hemet paint needs a wash that does not spot, and an interior that gets the grit out.",
     coverFile: "exterior-2.jpg",
-    answer: `Yes. Royal Rinse Mobile Detailing comes to your home or office in Hemet with a self-contained van that carries its own water and power. We offer interior, exterior, and full details, ceramic coating, and paint correction. Call or text ${phone} for a quote.`,
+    answer: `Yes. Royal Rinse Mobile Detailing comes to your home or office in Hemet with a self-contained van that carries its own water and power. Andre, our Founding Technician, is based in Hemet. He and Luna both cover Hemet. Call or text ${phone} for a quote.`,
     intro: [
       "Hemet sits in the San Jacinto Valley, east of our Menifee base, along State Route 74. Summers run hot, and the valley picks up fine dust from open ground, orchards, and the roads out toward Diamond Valley Lake. That combination shows up on paint as a dull film and on interiors as grit in the carpet and vents.",
       "We detail across the city: the hills of Seven Hills, East Hemet, Valle Vista, the west side toward Diamond Valley Lake, and the Florida Avenue corridor through downtown. The van parks at your house or work. You do not drive the car to a bay in Menifee.",
@@ -47,7 +47,7 @@ export const localCityPages: CityPage[] = [
       {
         question: "Which technician covers Hemet?",
         answer:
-          "Hemet is a core service city next to our Menifee base. The technician on a given day is whoever is on that route. We do not publish a standing Hemet assignment on this page.",
+          "Andre and Luna both cover Hemet, and every other city we serve. Andre is based in Hemet. The company is based in Menifee.",
       },
       {
         question: "Do I need a hose for a detail in Hemet?",
@@ -61,7 +61,7 @@ export const localCityPages: CityPage[] = [
     subhead:
       "The same valley heat as Hemet, a few minutes east, with mountain wind and dust that settle on anything parked outside.",
     coverFile: "exterior-3.jpg",
-    answer: `Yes. Royal Rinse Mobile Detailing comes to your home or office in San Jacinto. The van is self-contained, with its own water and power, and we rinse with deionized water. Interior, exterior, ceramic coating, and paint correction are available. Call or text ${phone} for a quote.`,
+    answer: `Yes. Royal Rinse Mobile Detailing comes to your home or office in San Jacinto. The van is self-contained, with its own water and power, and we rinse with deionized water. Andre is based in Hemet, and he and Luna both cover San Jacinto. Call or text ${phone} for a quote.`,
     intro: [
       "San Jacinto shares the valley with Hemet and sits closer to the San Jacinto Mountains. The Ramona Expressway and State Street are the ways most people move through town. Vehicles parked outside pick up dust, and summer sun is hard on dashes, trim, and unprotected paint.",
       "We come to downtown San Jacinto, the neighborhoods along State Street, and homes on the valley floor toward the mountains. If you are near Soboba Road, call and we will confirm we can reach the address. We do not list a job there because we are not going to invent one.",
@@ -106,10 +106,10 @@ export const localCityPages: CityPage[] = [
     subhead:
       "A 215-corridor city of trucks, family SUVs, and windblown dust, between our Menifee base and Moreno Valley.",
     coverFile: "ford-bronco-1.jpeg",
-    answer: `Yes. Royal Rinse Mobile Detailing comes to Perris. Andre, our Founding Technician, covers Perris along with Riverside, Corona, and Moreno Valley. The van brings its own water and power. Call or text ${phone} for a quote.`,
+    answer: `Yes. Royal Rinse Mobile Detailing comes to Perris. Andre and Luna both cover Perris, and every other city we serve. The van brings its own water and power. Call or text ${phone} for a quote.`,
     intro: [
       "Perris sits on the I-215 between Menifee and Moreno Valley, with Lake Perris to the east and March Air Reserve Base nearby. A lot of what we see in this part of the county is work trucks and family SUVs that stay outside and pick up dust off the valley floor.",
-      "We come to downtown Perris, May Ranch, the 215 corridor, and homes toward Lake Perris. You do not need to meet us at a shop. Andre's route already includes Perris, which is why this page names him and the Hemet page does not.",
+      "We come to downtown Perris, May Ranch, the 215 corridor, and homes toward Lake Perris. You do not need to meet us at a shop. Andre and Luna both cover this route.",
     ],
     angleHeading: "Trucks, dust, and the 215",
     angleBody:
@@ -122,21 +122,18 @@ export const localCityPages: CityPage[] = [
     ],
     conditions:
       "Perris gets the inland combination of sun, wind, and dust. Deionized water keeps the rinse from spotting, and a regular maintenance plan is the practical way to keep a daily-driven truck from falling behind.",
-    technicianSlug: "andre",
-    technicianNote:
-      "Andre, our Founding Technician, covers Perris, Riverside, Corona, and Moreno Valley.",
     servicesIntro:
       "Perris bookings can be a maintenance wash, a full truck detail, paint correction, or a coating. The lineup is the same five packages, quoted to the vehicle.",
     ctaLine:
       "We come to Perris, from downtown and May Ranch to the 215 and out toward Lake Perris.",
     metaDescription:
-      "Mobile car detailing in Perris, CA. Andre covers Perris for Royal Rinse. Trucks, SUVs, and family vehicles detailed at your home or work. Call (951) 338-9117.",
+      "Mobile car detailing in Perris, CA. Andre and Luna both cover Perris. Trucks, SUVs, and family vehicles detailed at your home or work. Call (951) 338-9117.",
     neighbors: ["menifee", "moreno-valley", "hemet"],
     faqs: [
       {
         question: "Who details cars in Perris?",
         answer:
-          "Andre, Founding Technician, covers Perris along with Riverside, Corona, and Moreno Valley. He is on our team page.",
+          "Andre and Luna both cover Perris, and every other city we serve. Both are on our team page.",
       },
       {
         question: "Do you detail work trucks in Perris?",
@@ -154,7 +151,7 @@ export const localCityPages: CityPage[] = [
     subhead:
       "A 60-freeway city of commuters, east of Riverside and north of Perris. Road film on the weekdays, sun on the weekends.",
     coverFile: "suv-exterior-1.jpeg",
-    answer: `Yes. Royal Rinse Mobile Detailing comes to Moreno Valley. Andre covers Moreno Valley together with Riverside, Corona, and Perris. We bring water, power, and a deionized rinse to your driveway or work lot. Call or text ${phone} for a quote.`,
+    answer: `Yes. Royal Rinse Mobile Detailing comes to Moreno Valley. Andre and Luna both cover Moreno Valley, and every other city we serve. We bring water, power, and a deionized rinse to your driveway or work lot. Call or text ${phone} for a quote.`,
     intro: [
       "Moreno Valley stretches along the 60, from the Box Springs grade on the west to the Badlands on the east. Sunnymead and the mall area along the freeway are the center of a city that commutes. Brake dust and road film build up on cars that sit in traffic, then the sun works on whatever is left unprotected.",
       "We detail at homes and at workplaces. You do not shuttle the car to Riverside or Menifee. If the vehicle is a company van or a small fleet at one lot, that is a fleet visit, not a one-car package, and we quote it that way.",
@@ -170,21 +167,18 @@ export const localCityPages: CityPage[] = [
     ],
     conditions:
       "The 60 commute and uncovered parking are the local conditions. We do not have a Moreno Valley before-and-after on this page yet. The gallery shows the kind of work. It is not labeled as a Moreno Valley job.",
-    technicianSlug: "andre",
-    technicianNote:
-      "Andre, our Founding Technician, covers Moreno Valley, Riverside, Corona, and Perris.",
     servicesIntro:
       "Moreno Valley gets the full lineup: Bronze through Diamond, maintenance plans for commuter cars, ceramic coating, and fleet visits when several vehicles are at one address.",
     ctaLine:
       "We come to Moreno Valley, Sunnymead, the 60 corridor, Box Springs, and the east side.",
     metaDescription:
-      "Mobile car detailing in Moreno Valley, CA. Andre covers MoVal for Royal Rinse. Commuter cars and SUVs detailed at your home or office. Call (951) 338-9117.",
+      "Mobile car detailing in Moreno Valley, CA. Andre and Luna both cover Moreno Valley. Commuter cars and SUVs detailed at your home or office. Call (951) 338-9117.",
     neighbors: ["riverside", "perris", "corona"],
     faqs: [
       {
         question: "Do you service Moreno Valley?",
         answer:
-          "Yes. Moreno Valley is one of the cities Andre covers, along with Riverside, Corona, and Perris.",
+          "Yes. Andre and Luna both cover Moreno Valley, and every other city we serve.",
       },
       {
         question: "Can you detail a car at my office near the 60?",
@@ -218,7 +212,7 @@ export const localCityPages: CityPage[] = [
       "Toward Ortega Highway",
     ],
     conditions:
-      "Heat plus dust from the surrounding hills is the condition we plan for. We have not assigned a named technician to Lake Elsinore on the team page, so this page does not invent one.",
+      "Heat plus dust from the surrounding hills is the condition we plan for. Andre and Luna both cover Lake Elsinore.",
     servicesIntro:
       "Lake Elsinore can book any package, a maintenance plan, or ceramic coating. Truck and SUV sizing is quoted, not assumed from a sedan price.",
     ctaLine:
@@ -264,7 +258,7 @@ export const localCityPages: CityPage[] = [
       "Neighborhoods between Lake Elsinore and Murrieta",
     ],
     conditions:
-      "Wildomar is inland, hot in summer, and dusty. No technician is listed for Wildomar specifically. Luna covers Murrieta and Menifee on either side. She is not listed for Wildomar, so we do not put her name on this page.",
+      "Wildomar is inland, hot in summer, and dusty. Andre and Luna both cover Wildomar.",
     servicesIntro:
       "Wildomar gets Bronze through Diamond, maintenance plans, ceramic coating, and paint correction, quoted to the car in the driveway.",
     ctaLine: "We come to Wildomar, Bundy Canyon, Palomar Street, and the 15.",
@@ -308,7 +302,7 @@ export const localCityPages: CityPage[] = [
       "Residential streets inside the gates",
     ],
     conditions:
-      "Canyon Lake is gated. Entry is the customer's to arrange. Heat and sun are the paint conditions, same as the rest of this part of Riverside County. We do not name a technician for Canyon Lake because none is assigned on the team page.",
+      "Canyon Lake is gated. Entry is the customer's to arrange. Heat and sun are the paint conditions, same as the rest of this part of Riverside County. Andre and Luna both cover Canyon Lake.",
     servicesIntro:
       "Inside the gates, the services are the same: Bronze through Diamond, ceramic coating, paint correction, and maintenance plans.",
     ctaLine:
@@ -339,9 +333,9 @@ export const localCityPages: CityPage[] = [
     subhead:
       "91-freeway traffic, South Corona neighborhoods, and Dos Lagos. Commuter film is the job we see most.",
     coverFile: "corvette-c2-1.jpeg",
-    answer: `Yes. Royal Rinse Mobile Detailing comes to Corona. Andre covers Corona along with Riverside, Moreno Valley, and Perris. We detail at your home or office and bring our own water and power. Call or text ${phone} for a quote.`,
+    answer: `Yes. Royal Rinse Mobile Detailing comes to Corona. Andre and Luna both cover Corona, and every other city we serve. We detail at your home or office and bring our own water and power. Call or text ${phone} for a quote.`,
     intro: [
-      "Corona sits on the 91, and the cars show it. Brake dust, road film, and long days in uncovered parking are the usual story from South Corona to Sierra Del Oro and around Dos Lagos. The city is far enough north of Menifee that we do not pretend it is a five-minute hop. It is still a city Andre covers.",
+      "Corona sits on the 91, and the cars show it. Brake dust, road film, and long days in uncovered parking are the usual story from South Corona to Sierra Del Oro and around Dos Lagos. Andre and Luna both cover Corona.",
       "We come to the driveway or the office. A commuter who cannot give up the car for a day at a shop is the reason mobile work fits Corona. The car stays put. We work where it is parked.",
     ],
     angleHeading: "The 91 leaves a film",
@@ -354,21 +348,18 @@ export const localCityPages: CityPage[] = [
       "The 91 corridor",
     ],
     conditions:
-      "Freeway film and sun are the Corona conditions. Andre is the technician assigned to Corona. Timing depends on his route that week, not on a published same-day promise.",
-    technicianSlug: "andre",
-    technicianNote:
-      "Andre, our Founding Technician, covers Corona, Riverside, Moreno Valley, and Perris.",
+      "Freeway film and sun are the Corona conditions. Andre and Luna both cover Corona. We do not publish a same-day promise.",
     servicesIntro:
       "Corona can book any of the five packages, a maintenance plan for a commuter, or ceramic coating when you want protection that outlasts a spray wax.",
     ctaLine: "We come to Corona, South Corona, Dos Lagos, Sierra Del Oro, and the 91.",
     metaDescription:
-      "Mobile car detailing in Corona, CA. Andre covers Corona for Royal Rinse. Commuter washes, full details, and ceramic coating at your home or office.",
+      "Mobile car detailing in Corona, CA. Andre and Luna both cover Corona. Commuter washes, full details, and ceramic coating at your home or office.",
     neighbors: ["riverside", "moreno-valley", "perris"],
     faqs: [
       {
-        question: "Does Andre come to Corona?",
+        question: "Do Andre and Luna come to Corona?",
         answer:
-          "Yes. Corona is one of the four cities listed on Andre's coverage: Riverside, Corona, Moreno Valley, and Perris.",
+          "Yes. Andre and Luna both cover Corona, and every other city we serve.",
       },
       {
         question: "Can you keep a commuter car on a schedule?",
@@ -402,7 +393,7 @@ export const localCityPages: CityPage[] = [
       "Toward Guajome",
     ],
     conditions:
-      "Vista is inland North County: more heat and dust than salt air. No technician on our team page lists Vista by name. Luna's coverage includes Fallbrook, which is nearby, and her bio mentions North San Diego County. We still do not assign Vista to her on this page.",
+      "Vista is inland North County: more heat and dust than salt air. Andre and Luna both cover Vista.",
     servicesIntro:
       "Vista gets the full package list, ceramic coating, paint correction, and interior work from a simple vacuum up to steam and extraction.",
     ctaLine: "We come to Vista, downtown, Shadowridge, and the 78.",
@@ -445,7 +436,7 @@ export const localCityPages: CityPage[] = [
       "Highway 78 corridor",
     ],
     conditions:
-      "San Marcos is inland, sunny, and dusty compared with Carlsbad or Oceanside. We do not list a named technician for San Marcos.",
+      "San Marcos is inland, sunny, and dusty compared with Carlsbad or Oceanside. Andre and Luna both cover San Marcos.",
     servicesIntro:
       "San Marcos bookings can be any package, a maintenance plan, interior extraction, or a coating. Tell us the vehicle and where it parks.",
     ctaLine:
@@ -486,7 +477,7 @@ export const localCityPages: CityPage[] = [
       "On the coast, a wash removes salt. It does not keep the next week of salt off. That is the conversation for a sealant or a ceramic coating: a layer that sheds moisture after the paint is clean. Correction is only useful if the finish is already swirled. We will not tell you a coastal car needs correction just because it is in Carlsbad.",
     neighborhoods: ["The Village", "La Costa", "I-5 corridor", "Coastal lots and driveways"],
     conditions:
-      "Salt air and morning moisture are the Carlsbad conditions. Sun still matters. We do not assign a named technician to Carlsbad on the team page.",
+      "Salt air and morning moisture are the Carlsbad conditions. Sun still matters. Andre and Luna both cover Carlsbad.",
     servicesIntro:
       "Carlsbad clients book the same five packages and the same coating levels. The reason for a coating is the coast, not a different menu.",
     ctaLine: "We come to Carlsbad, the Village, La Costa, and the 5.",
@@ -530,7 +521,7 @@ export const localCityPages: CityPage[] = [
       "The 78 and 5 junction",
     ],
     conditions:
-      "Salt air and sand are the Oceanside conditions. They are not the same as Vista's inland dust, a few miles east on the 78. No named technician is assigned to Oceanside on our team page.",
+      "Salt air and sand are the Oceanside conditions. They are not the same as Vista's inland dust, a few miles east on the 78. Andre and Luna both cover Oceanside.",
     servicesIntro:
       "Oceanside can book interior, exterior, or full details, plus ceramic coating if you want the paint protected after the salt is washed off.",
     ctaLine: "We come to Oceanside, downtown, the harbor, Fire Mountain, and the 78/5.",
@@ -575,7 +566,7 @@ export const localCityPages: CityPage[] = [
       "Hillside driveways",
     ],
     conditions:
-      "Poway is inland North County: sun, dry air, and driveway parking. We do not have a named technician assigned to Poway.",
+      "Poway is inland North County: sun, dry air, and driveway parking. Andre and Luna both cover Poway.",
     servicesIntro:
       "Poway gets every package, truck and SUV sizing, ceramic coating, and paint correction when the finish needs it.",
     ctaLine: "We come to Poway, Old Poway, the 67, and the hillside neighborhoods.",
@@ -603,12 +594,12 @@ export const localCityPages: CityPage[] = [
   {
     slug: "fallbrook",
     subhead:
-      "Avocado country and rural lots, with Luna on this route. Dust, sun, and driveways that are not suburban cul-de-sacs.",
+      "Avocado country and rural lots. Dust, sun, and driveways that are not suburban cul-de-sacs. Andre and Luna both cover Fallbrook.",
     coverFile: "royal-truck-tire-1.jpeg",
-    answer: `Yes. Royal Rinse Mobile Detailing comes to Fallbrook. Luna, our Detail Technician, covers Fallbrook along with Temecula, Murrieta, and Menifee. The van brings its own water and power. Call or text ${phone} for a quote.`,
+    answer: `Yes. Royal Rinse Mobile Detailing comes to Fallbrook. Andre and Luna both cover Fallbrook, and every other city we serve. The van brings its own water and power. Call or text ${phone} for a quote.`,
     intro: [
       "Fallbrook is rural North County: groves, larger lots, and Main Avenue downtown, with Mission Road running out toward the 15. Dust from the roads and sun on vehicles parked in the open are the usual conditions. De Luz sits to the east, toward the Temecula side of the hills.",
-      "Luna already lists Fallbrook on her coverage, which is why this city has a page and a named technician. The work is still a normal detail: we do not have a published Fallbrook job story, and we are not going to write one.",
+      "Andre and Luna both cover Fallbrook. The work is still a normal detail: we do not have a published Fallbrook job story, and we are not going to write one.",
     ],
     angleHeading: "Rural lots, grove dust, and sun",
     angleBody:
@@ -620,22 +611,19 @@ export const localCityPages: CityPage[] = [
       "Toward De Luz",
     ],
     conditions:
-      "Fallbrook is agricultural and sunny. Dust and open-air parking are the conditions. Luna covers it. We still need a real local photo before this page can show a Fallbrook vehicle.",
-    technicianSlug: "luna",
-    technicianNote:
-      "Luna, our Detail Technician, covers Fallbrook, Temecula, Murrieta, and Menifee.",
+      "Fallbrook is agricultural and sunny. Dust and open-air parking are the conditions. Andre and Luna both cover it. We still need a real local photo before this page can show a Fallbrook vehicle.",
     servicesIntro:
-      "Fallbrook can book any package, a truck detail, engine bay cleaning, or a coating. Luna's route includes the town. The quote still depends on the vehicle.",
+      "Fallbrook can book any package, a truck detail, engine bay cleaning, or a coating. The quote still depends on the vehicle.",
     ctaLine:
       "We come to Fallbrook, Main Avenue, Mission Road, and the rural lots toward De Luz.",
     metaDescription:
-      "Mobile car detailing in Fallbrook, CA. Luna covers Fallbrook for Royal Rinse. Rural driveways, trucks, and family vehicles detailed on site. Call (951) 338-9117.",
+      "Mobile car detailing in Fallbrook, CA. Andre and Luna both cover Fallbrook. Rural driveways, trucks, and family vehicles detailed on site. Call (951) 338-9117.",
     neighbors: ["temecula", "escondido", "san-marcos"],
     faqs: [
       {
-        question: "Does Luna come to Fallbrook?",
+        question: "Do Andre and Luna come to Fallbrook?",
         answer:
-          "Yes. Fallbrook is on Luna's coverage list, with Temecula, Murrieta, and Menifee.",
+          "Yes. Andre and Luna both cover Fallbrook, and every other city we serve.",
       },
       {
         question: "Can you get the van down a rural driveway?",
@@ -654,7 +642,7 @@ export const localCityPages: CityPage[] = [
 /** Extra local sections for the seven pages that were already unique. */
 export const cityEnrichment: Record<string, Partial<CityPage>> = {
   menifee: {
-    answer: `Yes. Royal Rinse Mobile Detailing is based in Menifee and comes to your home or office here. Luna covers Menifee, along with Temecula, Murrieta, and Fallbrook. The van brings its own water and power. Call or text ${phone} for a quote.`,
+    answer: `Yes. Royal Rinse Mobile Detailing is based in Menifee and comes to your home or office here. Andre and Luna both cover Menifee, and every other city we serve. The van brings its own water and power. Call or text ${phone} for a quote.`,
     neighborhoods: [
       "Sun City",
       "Audie Murphy Ranch",
@@ -664,9 +652,6 @@ export const cityEnrichment: Record<string, Partial<CityPage>> = {
     ],
     conditions:
       "Menifee is our base, so trips are short. Hard water and summer sun are why the deionized rinse is standard, including at home.",
-    technicianSlug: "luna",
-    technicianNote:
-      "Luna, our Detail Technician, covers Menifee, Temecula, Murrieta, and Fallbrook. Andre covers Riverside, Corona, Moreno Valley, and Perris.",
     neighbors: ["hemet", "murrieta", "perris"],
     faqs: [
       {
@@ -677,7 +662,7 @@ export const cityEnrichment: Record<string, Partial<CityPage>> = {
       {
         question: "Who covers Menifee?",
         answer:
-          "Luna covers Menifee, Temecula, Murrieta, and Fallbrook.",
+          "Andre and Luna both cover Menifee, and every other city we serve. The company is based in Menifee. Andre is based in Hemet.",
       },
       {
         question: "Do you need my hose in Menifee?",
@@ -686,7 +671,7 @@ export const cityEnrichment: Record<string, Partial<CityPage>> = {
     ],
   },
   temecula: {
-    answer: `Yes. Royal Rinse Mobile Detailing comes to Temecula, from Old Town to the wine-country hills. We are based in Menifee, and Luna covers Temecula. Same-week appointments are common. Call or text ${phone} for a quote.`,
+    answer: `Yes. Royal Rinse Mobile Detailing comes to Temecula, from Old Town to the wine-country hills. The company is based in Menifee, and Andre and Luna both cover Temecula. Same-week appointments are common. Call or text ${phone} for a quote.`,
     neighborhoods: [
       "Old Town",
       "Redhawk and Morgan Hill Estates",
@@ -696,8 +681,6 @@ export const cityEnrichment: Record<string, Partial<CityPage>> = {
     ],
     conditions:
       "Temecula's summer heat and fine valley dust are the local problem, plus weekend miles. Same-week scheduling is already how this route works.",
-    technicianSlug: "luna",
-    technicianNote: "Luna covers Temecula, Murrieta, Menifee, and Fallbrook.",
     neighbors: ["murrieta", "menifee", "fallbrook"],
     faqs: [
       {
@@ -718,7 +701,7 @@ export const cityEnrichment: Record<string, Partial<CityPage>> = {
     ],
   },
   murrieta: {
-    answer: `Yes. Royal Rinse Mobile Detailing comes to Murrieta homes and offices. The city sits between our Menifee base and Temecula, and Luna covers it. Same-week appointments are common. Call or text ${phone} for a quote.`,
+    answer: `Yes. Royal Rinse Mobile Detailing comes to Murrieta homes and offices. The city sits between our Menifee base and Temecula, and Andre and Luna both cover it. Same-week appointments are common. Call or text ${phone} for a quote.`,
     neighborhoods: [
       "Historic Downtown Murrieta",
       "Alta Murrieta",
@@ -728,13 +711,11 @@ export const cityEnrichment: Record<string, Partial<CityPage>> = {
     ],
     conditions:
       "Murrieta summers are long, hot, and dry. UV, dust, and water spots on hot panels are why we use deionized water and talk about sealants and coatings.",
-    technicianSlug: "luna",
-    technicianNote: "Luna covers Murrieta, Temecula, Menifee, and Fallbrook.",
     neighbors: ["temecula", "menifee", "wildomar"],
     faqs: [
       {
-        question: "Who is the Murrieta technician?",
-        answer: "Luna covers Murrieta, along with Temecula, Menifee, and Fallbrook.",
+        question: "Who covers Murrieta?",
+        answer: "Andre and Luna both cover Murrieta, and every other city we serve.",
       },
       {
         question: "Do you come to Greer Ranch and the Santa Rosa Plateau?",
@@ -749,7 +730,7 @@ export const cityEnrichment: Record<string, Partial<CityPage>> = {
     ],
   },
   riverside: {
-    answer: `Yes. Royal Rinse Mobile Detailing comes to Riverside, from the Mission Inn district to Orangecrest. Andre covers Riverside, along with Corona, Moreno Valley, and Perris. Call or text ${phone} for a quote.`,
+    answer: `Yes. Royal Rinse Mobile Detailing comes to Riverside, from the Mission Inn district to Orangecrest. Andre and Luna both cover Riverside, and every other city we serve. Call or text ${phone} for a quote.`,
     neighborhoods: [
       "Downtown and the Mission Inn district",
       "Wood Streets and Victoria",
@@ -758,15 +739,12 @@ export const cityEnrichment: Record<string, Partial<CityPage>> = {
     ],
     conditions:
       "Riverside cars collect commuter film, brake dust, and spring pollen. Older neighborhoods also have classics, which we wash with paint-safe methods.",
-    technicianSlug: "andre",
-    technicianNote:
-      "Andre covers Riverside, Corona, Moreno Valley, and Perris.",
     neighbors: ["corona", "moreno-valley", "perris"],
     faqs: [
       {
-        question: "Does Andre detail cars in Riverside?",
+        question: "Do Andre and Luna detail cars in Riverside?",
         answer:
-          "Yes. Riverside is on Andre's coverage list, with Corona, Moreno Valley, and Perris.",
+          "Yes. Andre and Luna both cover Riverside, and every other city we serve.",
       },
       {
         question: "Do you come to the Wood Streets?",
@@ -788,7 +766,7 @@ export const cityEnrichment: Record<string, Partial<CityPage>> = {
       "Home driveways and building lots",
     ],
     conditions:
-      "Salt air, moisture from the marine layer, and UV are the San Diego conditions. We do not list a single technician for the whole city.",
+      "Salt air, moisture from the marine layer, and UV are the San Diego conditions. Andre and Luna both cover San Diego.",
     neighbors: ["la-jolla", "poway", "carlsbad"],
     faqs: [
       {
