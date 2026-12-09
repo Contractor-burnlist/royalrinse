@@ -19,7 +19,7 @@ import { Container, Eyebrow, Icon, Section } from "@/components/ui";
 export const metadata: Metadata = buildMetadata({
   title: "Book Mobile Auto Detailing Online | Royal Rinse",
   description:
-    "Book Royal Rinse mobile auto detailing online in minutes, or call (951) 338-9117. We come to your home or office across Riverside & San Diego County.",
+    "Book Royal Rinse mobile auto detailing online in minutes, or call (951) 338-9117. We come to your home or office across Riverside, San Bernardino, and San Diego counties.",
   path: "/book",
 });
 
@@ -34,8 +34,7 @@ export default function BookPage() {
             Book Your Detail
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
-            Pick your service and time. We come to you across Riverside &amp; San Diego
-            County.
+            Pick your service and time. We come to you across Riverside, San Bernardino, and San Diego counties.
           </p>
         </Container>
       </div>

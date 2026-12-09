@@ -70,9 +70,9 @@ import {
 } from "@/components/ui";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Mobile Auto Detailing in Menifee & Temecula | Royal Rinse",
+  title: "Mobile Car Detailing in Menifee, Hemet & the Inland Empire | Royal Rinse",
   description:
-    "Premium mobile auto detailing in Menifee, Temecula, and across Riverside & San Diego County. Licensed & insured, we come to you. Call (951) 338-9117.",
+    "Royal Rinse Mobile Detailing comes to your driveway in Menifee, Hemet, and across Riverside, San Bernardino, and San Diego counties. Licensed and insured. Call (951) 338-9117.",
   path: "/",
 });
 
@@ -351,7 +351,7 @@ function Hero() {
           alt="Cream Ferrari with a deep gloss finish after a Royal Rinse mobile detail in a customer's driveway"
           fill
           priority
-          quality={90}
+          quality={75}
           sizes="100vw"
           className="object-cover object-[62%_58%]"
         />
@@ -392,14 +392,17 @@ function Hero() {
         <div className="max-w-5xl">
           <p className={`${heroEyebrow} ${heroStyles.rise}`}>{SERVICE_AREA_SHORT}</p>
 
-          <h1 className="mt-3 font-display text-[3.1rem] font-bold leading-[0.92] tracking-[-0.03em] text-[#f2f4f6] sm:text-[4rem] lg:text-[5.1rem]">
+          <h1 className="mt-3 max-w-4xl font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-[#f2f4f6] sm:text-4xl lg:text-5xl">
+            Mobile car detailing in Menifee, Hemet, and the Inland Empire
+          </h1>
+          <p className="mt-3 font-display text-[2.4rem] font-bold leading-[0.95] tracking-[-0.03em] text-[#f2f4f6] sm:text-[3.2rem] lg:text-[4.2rem]">
             <span className={`block ${heroStyles.bloom} ${heroStyles.rise}`}>
               A{" "}
               <span className={`${heroStyles.metal} ${heroStyles.goldPhrase}`}>showroom</span>{" "}
               <span className={`${heroStyles.metal} ${heroStyles.goldPhrase}`}>finish,</span>
             </span>
             <span className={`block ${heroStyles.rise}`}>in your driveway.</span>
-          </h1>
+          </p>
 
           {/* Not animated: text that starts at opacity 0 is not an LCP
               candidate, and the full-bleed photo is ignored as a background,
@@ -565,7 +568,7 @@ function ComeToYou() {
               alt={rigImage.alt}
               fill
               loading="lazy"
-              quality={85}
+              quality={75}
               // Fixed 22rem frame on every breakpoint; under the 768px source.
               sizes="352px"
               className="object-cover"
@@ -741,7 +744,7 @@ function CeramicFeature() {
               alt={ceramicImage.alt}
               fill
               loading="lazy"
-              quality={85}
+              quality={75}
               // Half the 72rem container less padding and gutter on lg.
               sizes="(min-width: 1024px) 512px, 92vw"
               className="object-cover"
@@ -772,7 +775,7 @@ function Specialization() {
                     alt={image.alt}
                     fill
                     loading="lazy"
-                    quality={85}
+                    quality={75}
                     // 2-up in half the 72rem container on lg, 2-up below.
                     sizes="(min-width: 1152px) 260px, (min-width: 1024px) 23vw, 46vw"
                     className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
@@ -918,7 +921,7 @@ function AddOnsShowcase() {
                       alt={addOn.image.alt}
                       fill
                       loading="lazy"
-                      quality={85}
+                      quality={75}
                       // Two-up inside half the container on lg, two-up below.
                       sizes="(min-width: 1024px) 260px, 46vw"
                       className="object-cover object-[center_65%]"
@@ -971,7 +974,7 @@ function Gallery() {
         <HomeHeading
           eyebrow="Gallery"
           title={<>Recent <Gold>work</Gold></>}
-          intro="Real results from real driveways across Riverside and San Diego County."
+          intro="Real results from real driveways across Riverside, San Bernardino, and San Diego counties."
         />
         <Link
           href="/gallery"
@@ -1039,7 +1042,7 @@ function ServiceAreaTeaser() {
         <HomeHeading
           eyebrow="Service area"
           title={<>Based in <Gold>Menifee</Gold>, we come to you</>}
-          intro="Royal Rinse is based in Menifee and provides mobile auto detailing in Menifee, Temecula, Murrieta, Riverside, and San Diego, and the surrounding areas of Riverside County and San Diego County. Don't see your neighborhood? Just ask."
+          intro="Royal Rinse is based in Menifee and comes to you in Hemet, Temecula, Murrieta, Riverside, San Diego, and across Riverside County, San Bernardino County, and San Diego County. Don't see your neighborhood? Just ask."
         />
       </Reveal>
 

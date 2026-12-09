@@ -4,14 +4,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cities, getCity, type City } from "@/lib/serviceAreas";
 import { cityCover, getCityPage, type CityPage } from "@/lib/cityPages";
-import { ceramicCoating, tiers } from "@/lib/services";
+import { ceramicCoating, engineBayCleaning, exteriorDetailing, interiorDetailing, paintCorrection, tiers } from "@/lib/services";
 import {
-  PHONE_DISPLAY,
   site,
   telHref,
 } from "@/lib/site";
+import { team } from "@/lib/team";
 import { absoluteUrl } from "@/lib/url";
-import { breadcrumbJsonLd, buildMetadata, PROVIDER_REF } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata, BUSINESS_ID, faqJsonLd } from "@/lib/seo";
 import { servicesSentence } from "@/lib/facts";
 import { JsonLd } from "@/components/JsonLd";
 import { BookNowButton } from "@/components/BookNowButton";
@@ -31,14 +31,7 @@ export function generateStaticParams(): Params[] {
  * variant that fits.
  */
 function cityTitle(name: string) {
-  const variants = [
-    `Mobile Auto Detailing in ${name}, California | Royal Rinse`,
-    `Mobile Auto Detailing in ${name}, CA | Royal Rinse`,
-    `Mobile Auto Detailing in ${name}, CA, We Come to You`,
-  ];
-  return (
-    variants.find((t) => t.length >= 55 && t.length <= 60) ?? variants[1]
-  );
+  return `Mobile Car Detailing in ${name}, CA | Royal Rinse`;
 }
 
 /** Same idea for the fallback description: 150-160 characters. */
@@ -85,17 +78,50 @@ const services = [
     tagline: ceramicCoating.tagline,
     icon: "shield",
   },
+  {
+    slug: paintCorrection.slug,
+    name: paintCorrection.name,
+    tagline: paintCorrection.tagline,
+    icon: "polish",
+  },
+  {
+    slug: engineBayCleaning.slug,
+    name: engineBayCleaning.name,
+    tagline: engineBayCleaning.tagline,
+    icon: "car",
+  },
+  {
+    slug: interiorDetailing.slug,
+    name: interiorDetailing.name,
+    tagline: interiorDetailing.tagline,
+    icon: "seat",
+  },
+  {
+    slug: exteriorDetailing.slug,
+    name: exteriorDetailing.name,
+    tagline: exteriorDetailing.tagline,
+    icon: "droplet",
+  },
 ];
 
-/** Service JSON-LD scoped to this city, so each page advertises its own areaServed. */
-function CitySchema({ city }: { city: City }) {
+/** Service JSON-LD scoped to this city. The provider is the sitewide business @id. */
+function CitySchema({ city, page }: { city: City; page?: CityPage }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    serviceType: "Mobile Auto Detailing",
-    name: `Mobile Auto Detailing in ${city.name}`,
-    provider: { ...PROVIDER_REF, telephone: PHONE_DISPLAY },
-    areaServed: { "@type": "City", name: `${city.name}, CA` },
+    "@id": `${absoluteUrl(`/service-area/${city.slug}`)}#service`,
+    serviceType: "Mobile auto detailing",
+    name: `Mobile Auto Detailing in ${city.name}, CA`,
+    description: page?.answer,
+    provider: { "@id": BUSINESS_ID },
+    areaServed: {
+      "@type": "City",
+      name: city.name,
+      containedInPlace: {
+        "@type": "AdministrativeArea",
+        name: `${city.county} County, CA`,
+      },
+    },
     url: absoluteUrl(`/service-area/${city.slug}`),
   };
   return (
@@ -107,6 +133,7 @@ function CitySchema({ city }: { city: City }) {
           { name: city.name, path: `/service-area/${city.slug}` },
         ])}
       />
+      {page?.faqs?.length ? <JsonLd data={faqJsonLd(page.faqs)} /> : null}
     </>
   );
 }
@@ -246,12 +273,24 @@ function CityCta({ ctaLine }: { ctaLine: string }) {
 }
 
 /** The rich, hand-written page for the six showcase cities. */
+function OwnerTodo({ note }: { note: string }) {
+  return (
+    <span hidden dangerouslySetInnerHTML={{ __html: `<!-- TODO(owner): ${note} -->` }} />
+  );
+}
+
 function UniqueCityPage({ city, page }: { city: City; page: CityPage }) {
   const cover = cityCover(page);
+  const technician = page.technicianSlug
+    ? team.find((member) => member.slug === page.technicianSlug)
+    : undefined;
+  const neighbors = (page.neighbors ?? [])
+    .map((slug) => getCity(slug))
+    .filter((item): item is City => Boolean(item));
 
   return (
     <>
-      <CitySchema city={city} />
+      <CitySchema city={city} page={page} />
 
       {/* Hero: copy on the left, a unique framed cover photo on the right. */}
       <div className="rule-chrome-b metal-inset">
@@ -279,10 +318,10 @@ function UniqueCityPage({ city, page }: { city: City; page: CityPage }) {
               <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl edge-chrome shadow-2xl">
                 <Image
                   src={cover.src}
-                  alt={`Mobile auto detailing in ${city.name}, CA`}
+                  alt={`${cover.alt}, shown on the ${city.name} service page`}
                   fill
                   priority
-                  quality={85}
+                  quality={75}
                   // Half the container on lg (~540px), near-full-width below —
                   // matched to the slot so 900px sources never upscale.
                   sizes="(min-width: 1024px) 540px, 92vw"
@@ -297,6 +336,7 @@ function UniqueCityPage({ city, page }: { city: City; page: CityPage }) {
       {/* Unique, city-specific intro, led by the plain fact statement. */}
       <Section className="!pb-0">
         <div className="max-w-[62ch] space-y-5 text-base leading-relaxed text-muted">
+          {page.answer ? <p className="text-lg leading-relaxed text-ink">{page.answer}</p> : null}
           <CityFactLine city={city} />
           {page.intro.map((paragraph) => (
             <p key={paragraph.slice(0, 32)}>{paragraph}</p>
@@ -317,7 +357,99 @@ function UniqueCityPage({ city, page }: { city: City; page: CityPage }) {
         </div>
       </Section>
 
+      {page.neighborhoods?.length ? (
+        <Section className="!pb-0">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            Neighborhoods we come to in {city.name}
+          </h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {page.neighborhoods.map((place) => (
+              <li key={place} className="flex gap-3 text-sm leading-relaxed text-muted">
+                <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-chrome" />
+                {place}
+              </li>
+            ))}
+          </ul>
+          {page.conditions ? (
+            <p className="mt-6 max-w-[62ch] text-base leading-relaxed text-muted">{page.conditions}</p>
+          ) : null}
+        </Section>
+      ) : null}
+
+      {page.technicianNote ? (
+        <Section className="!pb-0">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            Who comes to {city.name}
+          </h2>
+          <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-muted">
+            {page.technicianNote}{" "}
+            {technician ? (
+              <Link
+                href={`/about#${technician.slug}`}
+                className="font-semibold text-accent transition-colors hover:text-ink"
+              >
+                Meet {technician.name}
+              </Link>
+            ) : null}
+          </p>
+        </Section>
+      ) : null}
+
+      <Section className="!pb-0">
+        <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          Work in {city.name}
+        </h2>
+        <OwnerTodo note="add a real local job photo/story" />
+        <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-muted">
+          The gallery shows exteriors, interiors, and coatings done at customers&apos; homes.
+          This page does not yet have a photo or a write-up of a specific job in {city.name}.
+        </p>
+        <Link
+          href="/gallery"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-ink"
+        >
+          See the gallery
+          <span aria-hidden="true">→</span>
+        </Link>
+      </Section>
+
       <ServicesGrid intro={page.servicesIntro} cityName={city.name} />
+
+      {neighbors.length ? (
+        <Section className="!pb-0">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            Nearby cities
+          </h2>
+          <ul className="mt-6 flex flex-wrap gap-3">
+            {neighbors.map((neighbor) => (
+              <li key={neighbor.slug}>
+                <Link
+                  href={`/service-area/${neighbor.slug}`}
+                  className="inline-flex items-center rounded-xl border border-hairline bg-surface px-4 py-2.5 text-sm font-semibold text-chrome transition-colors hover:text-ink"
+                >
+                  {neighbor.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
+      {page.faqs?.length ? (
+        <Section className="!pb-0">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            Questions about detailing in {city.name}
+          </h2>
+          <dl className="mt-6 max-w-3xl divide-y divide-hairline">
+            {page.faqs.map((faq) => (
+              <div key={faq.question} className="py-6 first:pt-0">
+                <dt className="font-display text-lg font-bold text-ink">{faq.question}</dt>
+                <dd className="mt-2 text-base leading-relaxed text-muted">{faq.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+      ) : null}
 
       <CityCta ctaLine={page.ctaLine} />
     </>

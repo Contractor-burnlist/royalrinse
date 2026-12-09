@@ -108,6 +108,11 @@ const serviceDetailPhotos: Record<string, GalleryImage | undefined> = {
   bronze: byFile("wheel-detail-1.jpeg"),
   "maintenance-plans": byFile("wheel-detail-2.jpeg"),
   "ceramic-coating": byFile("wheel-detail-3.jpeg"),
+  "paint-correction": byFile("white-porsche-1.jpeg"),
+  "engine-bay-cleaning": byFile("engine-bay-1.jpeg"),
+  "interior-detailing": byFile("benz-interior.jpeg"),
+  "exterior-detailing": byFile("exterior-1.jpg"),
+  "truck-suv-detailing": byFile("ford-bronco-1.jpeg"),
 };
 
 export function serviceDetailPhoto(slug: string): GalleryImage | undefined {

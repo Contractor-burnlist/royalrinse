@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: `${site.legalName} | Mobile Auto Detailing, ${SERVICE_AREA_LINE}`,
   description:
-    "Royal Rinse brings premium mobile auto detailing to your driveway anywhere in Riverside & San Diego County. Licensed, insured, and we come to you.",
+    `Royal Rinse brings premium mobile auto detailing to your driveway across ${SERVICE_AREA_LINE}. Licensed, insured, and we come to you.`,
   applicationName: site.legalName,
   openGraph: {
     type: "website",

@@ -124,7 +124,7 @@ export function BlogBody({ blocks }: { blocks: BlogBlock[] }) {
                     alt={block.alt ?? block.image.alt}
                     fill
                     loading="lazy"
-                    quality={85}
+                    quality={75}
                     /**
                      * The reading column, not the viewport: this div sits
                      * inside BlogBody's max-w-[54ch], which measures ~520px at

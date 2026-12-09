@@ -4,15 +4,15 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { allGalleryImages } from "@/lib/gallery";
-import { citiesInCounty, counties } from "@/lib/serviceAreas";
+import { citiesInCounty, counties, sanBernardinoCityNames } from "@/lib/serviceAreas";
+import { SERVICE_AREA_LINE, site } from "@/lib/site";
 import { QuoteCta } from "@/components/QuoteCta";
 import { Container, Eyebrow, Icon, Section } from "@/components/ui";
 import { Gold } from "@/components/Gold";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Service Area: Riverside & San Diego County | Royal Rinse",
-  description:
-    "Royal Rinse brings mobile auto detailing to Menifee, Temecula, Murrieta, Riverside, San Diego, La Jolla, Escondido and beyond across both counties. We come to you.",
+  title: `Service Area: ${SERVICE_AREA_LINE} | Royal Rinse`,
+  description: `Royal Rinse brings mobile auto detailing to Menifee, Hemet, Temecula, Riverside, San Diego, and the rest of ${SERVICE_AREA_LINE}. We come to you.`,
   path: "/service-area",
 });
 
@@ -35,8 +35,13 @@ export default function ServiceAreaPage() {
             <div>
               <Eyebrow>Service area</Eyebrow>
               <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-metal sm:text-5xl">
-                Serving Riverside &amp; San Diego County, <Gold>We Come To You</Gold>
+                Mobile detailing across {SERVICE_AREA_LINE}, <Gold>We Come To You</Gold>
               </h1>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink">
+                Royal Rinse Mobile Detailing is based in Menifee and comes to your home or
+                office across Riverside County, San Bernardino County, and San Diego County.
+                The van carries its own water and power. Call {site.phone} for a quote.
+              </p>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
                 Our mobile rig is fully self-contained, so we detail your vehicle right
                 where it sits, at your home or your office. No drop-off, no waiting room.
@@ -50,7 +55,7 @@ export default function ServiceAreaPage() {
                   alt={rigImage.alt}
                   fill
                   priority
-                  quality={85}
+                  quality={75}
                   sizes="320px"
                   className="object-cover"
                 />
@@ -61,30 +66,46 @@ export default function ServiceAreaPage() {
       </div>
 
       <Section>
-        <div className="grid gap-14 sm:grid-cols-2">
+        <div className="grid gap-14 lg:grid-cols-3">
           {counties.map((county) => (
-            <div key={county}>
+            <div key={county} id={county === "San Bernardino" ? "san-bernardino" : undefined}>
               <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
                 {county} County
               </h2>
-              <ul className="mt-6 space-y-1">
-                {citiesInCounty(county).map((city) => (
-                  <li key={city.slug}>
-                    <Link
-                      href={`/service-area/${city.slug}`}
-                      className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface hover:text-ink"
-                    >
-                      {city.name}
-                      <span
-                        aria-hidden="true"
-                        className="text-accent opacity-0 transition-opacity group-hover:opacity-100"
+              {county === "San Bernardino" ? (
+                <div className="mt-6">
+                  <span
+                    hidden
+                    dangerouslySetInnerHTML={{
+                      __html:
+                        "<!-- TODO(owner): add dedicated pages for Fontana, Rialto, Redlands, and San Bernardino once a real local job photo/story exists for each -->",
+                    }}
+                  />
+                  <p className="text-sm leading-relaxed text-muted">
+                    We come to {sanBernardinoCityNames.join(", ")}. These cities do not
+                    have their own pages yet. Call {site.phone} and we will confirm the address.
+                  </p>
+                </div>
+              ) : (
+                <ul className="mt-6 space-y-1">
+                  {citiesInCounty(county).map((city) => (
+                    <li key={city.slug}>
+                      <Link
+                        href={`/service-area/${city.slug}`}
+                        className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface hover:text-ink"
                       >
-                        →
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+                        {city.name}
+                        <span
+                          aria-hidden="true"
+                          className="text-accent opacity-0 transition-opacity group-hover:opacity-100"
+                        >
+                          →
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

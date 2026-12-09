@@ -41,7 +41,7 @@ export function PhotoBand({
           alt={image.alt}
           fill
           loading="lazy"
-          quality={90}
+          quality={75}
           sizes="(max-width: 1024px) 100vw, 440px"
           className="object-contain lg:object-cover"
         />

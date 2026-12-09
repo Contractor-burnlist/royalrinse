@@ -213,7 +213,7 @@ export default function CeramicWarrantyPage() {
             >
               Temecula
             </Link>
-            , and across Riverside and San Diego County.
+            , and across Riverside, San Bernardino, and San Diego counties.
           </p>
         </div>
       </Section>

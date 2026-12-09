@@ -114,8 +114,7 @@ export default function PrivacyPage() {
                 {site.legalName} (&ldquo;Royal Rinse&rdquo;, &ldquo;we&rdquo;,
                 &ldquo;us&rdquo;) is a mobile auto detailing company based in
                 Menifee, California. We serve Menifee, Temecula, Murrieta,
-                Riverside, San Diego, and the surrounding areas of Riverside
-                County and San Diego County.
+                Riverside, San Diego, and the surrounding areas of Riverside County, San Bernardino County, and San Diego County.
               </p>
               <p>
                 This policy explains what information we collect when you visit

@@ -11,7 +11,7 @@
  */
 
 import { joinList, priorityCityList } from "@/lib/facts";
-import { secondaryCities } from "@/lib/serviceAreas";
+import { sanBernardinoCityNames, secondaryCities } from "@/lib/serviceAreas";
 import { site } from "@/lib/site";
 
 export type Faq = { question: string; answer: string };
@@ -22,25 +22,32 @@ const otherRiverside = joinList(
 const otherSanDiego = joinList(
   secondaryCities.filter((city) => city.county === "San Diego").map((city) => city.name),
 );
+const sanBernardino = joinList([...sanBernardinoCityNames]);
 
 export const faqs: Faq[] = [
   {
     question: `Do you offer mobile detailing in ${priorityCityList}?`,
-    answer: `Yes, Royal Rinse provides mobile auto detailing in ${priorityCityList}, California. We are based in Menifee, so scheduling is fastest in Menifee, Temecula, and Murrieta, and we come to your home or office in all five cities.`,
+    answer: `Yes. Royal Rinse provides mobile auto detailing in ${priorityCityList}, California. We are based in Menifee, so the shortest trips are in southwest Riverside County, including Menifee, Hemet, Temecula, and Murrieta, and we come to your home or office in each of these cities.`,
   },
   {
     question: "Do you come to my home or office?",
     answer:
-      "Yes, Royal Rinse is fully mobile and details your vehicle at your home or office. Our rig is self-contained and carries its own water and power, so there is no drop-off and no waiting room.",
+      "Yes. Royal Rinse is fully mobile and details your vehicle at your home or office. Our rig is self-contained and carries its own water and power, so there is no drop-off and no waiting room.",
   },
   {
-    question: "What areas of Riverside County and San Diego County do you serve?",
-    answer: `We serve ${priorityCityList}, and the surrounding areas of Riverside County and San Diego County. That includes ${otherRiverside} in Riverside County, and ${otherSanDiego} in San Diego County. If you are nearby and do not see your city, call and we can usually reach you.`,
+    question: "Do you need my water or power?",
+    answer:
+      "No. Royal Rinse vans are fully self-contained and carry their own water and power, so you do not need a hose or an outlet.",
+  },
+  {
+    question:
+      "What areas of Riverside County, San Bernardino County, and San Diego County do you serve?",
+    answer: `We serve ${priorityCityList}, and the surrounding areas of Riverside County, San Bernardino County, and San Diego County. That includes ${otherRiverside} in Riverside County, ${sanBernardino} in San Bernardino County, and ${otherSanDiego} in San Diego County. If you are nearby and do not see your city, call and we can usually reach you.`,
   },
   {
     question: "Where is Royal Rinse located?",
     answer:
-      "Royal Rinse Mobile Detailing is based in Menifee, California. Being local means the fastest response times for Menifee, Temecula, and Murrieta, and because we are fully mobile we come to you anywhere in our Riverside County and San Diego County service area.",
+      "Royal Rinse Mobile Detailing is based in Menifee, California. Hemet is a core service city, not a second base. The shortest trips are around Menifee, Hemet, Temecula, and Murrieta, and because we are fully mobile we come to you across Riverside County, San Bernardino County, and San Diego County.",
   },
   {
     question: "How much does mobile detailing cost?",

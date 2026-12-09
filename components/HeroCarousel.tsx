@@ -317,7 +317,7 @@ export function HeroCarousel({ children }: { children?: ReactNode }) {
                            * source's own width; the optimizer never upscales.
                            */
                           sizes="(min-width: 1553px) 450px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 77vw"
-                          quality={85}
+                          quality={75}
                           priority={featured}
                           loading={load ? "eager" : "lazy"}
                           className="object-cover object-center"

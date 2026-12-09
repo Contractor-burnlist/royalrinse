@@ -11,7 +11,7 @@ import { Gold } from "@/components/Gold";
 export const metadata: Metadata = buildMetadata({
   title: "Reviews, Mobile Auto Detailing | Royal Rinse",
   description:
-    "See what Royal Rinse customers say about our mobile auto detailing across Riverside & San Diego County: real reviews, plus our verified Google profile.",
+    "See what Royal Rinse customers say about our mobile auto detailing across Riverside, San Bernardino, and San Diego counties: real reviews, plus our verified Google profile.",
   path: "/reviews",
 });
 

@@ -9,9 +9,9 @@ import { Container, Eyebrow } from "@/components/ui";
 import { Gold } from "@/components/Gold";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Detailing Gallery, Riverside & San Diego | Royal Rinse",
+  title: "Detailing Gallery, Riverside, San Bernardino & San Diego | Royal Rinse",
   description:
-    "Photos of recent Royal Rinse mobile detailing work across Riverside & San Diego County: exotics, SUVs, trucks, vans and interiors. Filter by category.",
+    "Photos of recent Royal Rinse mobile detailing work across Riverside, San Bernardino, and San Diego counties: exotics, SUVs, trucks, vans and interiors. Filter by category.",
   path: "/gallery",
 });
 

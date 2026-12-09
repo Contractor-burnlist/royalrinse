@@ -74,9 +74,59 @@ const nextConfig = {
   // into the single filtered /gallery. Redirect the old URLs so any external
   // links or bookmarks land on the gallery instead of 404-ing.
   async redirects() {
+    const citySlugs = [
+      "menifee",
+      "temecula",
+      "murrieta",
+      "riverside",
+      "wildomar",
+      "lake-elsinore",
+      "canyon-lake",
+      "perris",
+      "hemet",
+      "san-jacinto",
+      "corona",
+      "moreno-valley",
+      "san-diego",
+      "escondido",
+      "fallbrook",
+      "la-jolla",
+      "san-marcos",
+      "carlsbad",
+      "vista",
+      "oceanside",
+      "poway",
+    ];
+    // Old coastal URLs that are no longer city pages. Closest current page.
+    const retiredToSanDiego = [
+      "chula-vista",
+      "la-mesa",
+      "lemon-grove",
+      "coronado",
+      "santee",
+      "national-city",
+      "el-cajon",
+    ];
     return [
       { source: "/gallery/exterior", destination: "/gallery", permanent: true },
       { source: "/gallery/interior", destination: "/gallery", permanent: true },
+      { source: "/locations", destination: "/service-area", permanent: true },
+      ...retiredToSanDiego.map((slug) => ({
+        source: `/locations/${slug}`,
+        destination: "/service-area/san-diego",
+        permanent: true,
+      })),
+      ...citySlugs.map((slug) => ({
+        source: `/locations/${slug}`,
+        destination: `/service-area/${slug}`,
+        permanent: true,
+      })),
+      { source: "/locations/:slug", destination: "/service-area", permanent: true },
+      ...citySlugs.map((slug) => ({
+        source: `/${slug}`,
+        destination: `/service-area/${slug}`,
+        permanent: true,
+      })),
     ];
   },
 };

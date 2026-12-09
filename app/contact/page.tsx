@@ -17,7 +17,7 @@ import { ButtonAnchor, Container, Eyebrow, Icon, Section } from "@/components/ui
 export const metadata: Metadata = buildMetadata({
   title: "Contact Royal Rinse Mobile Detailing | (951) 338-9117",
   description:
-    "Contact Royal Rinse Mobile Detailing: call (951) 338-9117 or book online. Mobile auto detailing that comes to you across Riverside & San Diego County, open 7 days.",
+    "Contact Royal Rinse Mobile Detailing: call (951) 338-9117 or book online. Mobile auto detailing that comes to you across Riverside, San Bernardino, and San Diego counties, open 7 days.",
   path: "/contact",
 });
 

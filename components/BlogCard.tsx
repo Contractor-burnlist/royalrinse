@@ -25,7 +25,7 @@ export function BlogCard({
             fill
             // Real card width in the 3-col grid, not the viewport.
             sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
-            quality={85}
+            quality={75}
             className="object-cover object-center transition-transform duration-700 ease-out motion-safe:group-motion-safe:hover:scale-105"
           />
         </div>

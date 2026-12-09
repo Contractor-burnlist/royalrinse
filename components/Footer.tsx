@@ -13,7 +13,7 @@ import {
   THUMBTACK_URL,
 } from "@/lib/site";
 import { featuredCities } from "@/lib/serviceAreas";
-import { ceramicCoating, tiers } from "@/lib/services";
+import { ceramicCoating, engineBayCleaning, paintCorrection, tiers } from "@/lib/services";
 import { BusinessFacts } from "@/components/BusinessFacts";
 import { MilitaryDiscountBadge } from "@/components/MilitaryDiscountBadge";
 import {
@@ -59,6 +59,7 @@ export function Footer() {
                 width={1254}
                 height={1254}
                 className="h-44 w-auto rounded-xl border border-hairline"
+                sizes="176px"
               />
             </Link>
             <p className="mt-5 text-sm leading-relaxed text-muted">{site.tagline}</p>
@@ -168,7 +169,7 @@ export function Footer() {
           <nav aria-label="Footer">
             <ColumnHeading>Services</ColumnHeading>
             <ul className="mt-4 space-y-2 text-sm text-muted">
-              {[...tiers, ceramicCoating].map((service) => (
+              {[...tiers, ceramicCoating, paintCorrection, engineBayCleaning].map((service) => (
                 <li key={service.slug}>
                   <Link
                     href={`/services/${service.slug}`}

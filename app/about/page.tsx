@@ -16,9 +16,9 @@ import theme from "../site-theme.module.css";
 import { GrowthTimeline } from "./GrowthTimeline";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Royal Rinse: Mobile Detailing, Riverside & SD",
+  title: "About Royal Rinse: Mobile Detailing, Riverside, San Bernardino & San Diego",
   description:
-    "Royal Rinse is a licensed, insured mobile auto detailing company based in Menifee, serving Temecula and all of Riverside & San Diego County. Our story and standard.",
+    "Royal Rinse is a licensed, insured mobile auto detailing company based in Menifee, serving Temecula and all of Riverside, San Bernardino, and San Diego counties. Our story and standard.",
   path: "/about",
 });
 
@@ -119,8 +119,7 @@ function OurStory() {
               amount of care per vehicle. Word travelled the way it does in this business:
               one gleaming car in one driveway at a time. As demand grew, we partnered
               with skilled, like-minded detailers who hold the same standard, so we could
-              expand from our Menifee home base across Temecula and all of Riverside &amp;
-              San Diego County without ever thinning the quality that got us here.
+              expand from our Menifee home base across Temecula and all of Riverside, San Bernardino, and San Diego counties without ever thinning the quality that got us here.
             </p>
             <p>
               That&rsquo;s the whole model: convenience without compromise. A full
@@ -136,7 +135,7 @@ function OurStory() {
             alt={storyImage.alt}
             fill
             loading="lazy"
-            quality={85}
+            quality={75}
             /**
              * 504px is the real column: the 72rem container less its px-8
              * padding and the lg:gap-20 gutter, halved. The old 46vw hint
@@ -190,7 +189,9 @@ function MeetTheTeam() {
 
       <div className="mx-auto mt-12 grid max-w-xl gap-8 lg:max-w-none lg:grid-cols-2">
         {team.map((member) => (
-          <TeamProfile key={member.slug} member={member} />
+          <div key={member.slug} id={member.slug}>
+            <TeamProfile member={member} />
+          </div>
         ))}
       </div>
 
@@ -218,10 +219,12 @@ function MeetTheTeam() {
 const teamJsonLd = team.map((member) => ({
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${absoluteUrl("/about")}#${member.slug}`,
   name: member.name,
   jobTitle: member.role,
   image: absoluteUrl(member.photo),
   worksFor: { "@id": BUSINESS_ID },
+  areaServed: member.covers.map((city) => `${city}, CA`),
 }));
 
 function WhyRoyalRinse() {
@@ -331,7 +334,7 @@ function AboutCta() {
           </div>
 
           <p className="mt-8 text-sm text-muted">
-            Serving Riverside &amp; San Diego County,{" "}
+            Serving Riverside, San Bernardino, and San Diego counties,{" "}
             <Link
               href="/service-area"
               className="font-semibold text-accent transition-colors hover:text-ink"

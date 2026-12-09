@@ -4,8 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatPostDate, getPost, posts, readingMinutes } from "@/lib/blog";
 import { SERVICE_AREA_LINE, site, telHref } from "@/lib/site";
-import { absoluteUrl, siteUrl } from "@/lib/url";
-import { breadcrumbJsonLd, LOGO_URL } from "@/lib/seo";
+import { team } from "@/lib/team";
+import { absoluteUrl } from "@/lib/url";
+import { breadcrumbJsonLd, BUSINESS_ID, LOGO_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { BlogBody } from "@/components/BlogBody";
 import { BookNowButton } from "@/components/BookNowButton";
@@ -52,6 +53,10 @@ export default function BlogPostPage({ params }: { params: Params }) {
    * is the post's own dateModified (or its publish date when it has never
    * been edited), and the logo is the real 1254x1254 file.
    */
+  const authorMember = post.authorSlug
+    ? team.find((member) => member.slug === post.authorSlug)
+    : undefined;
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -60,14 +65,15 @@ export default function BlogPostPage({ params }: { params: Params }) {
     abstract: post.summary,
     datePublished: post.date,
     dateModified: post.dateModified ?? post.date,
-    author: {
-      "@type": "Organization",
-      name: site.legalName,
-      url: siteUrl,
-    },
+    author: authorMember
+      ? { "@id": `${absoluteUrl("/about")}#${authorMember.slug}` }
+      : {
+          "@type": "Organization",
+          name: site.legalName,
+          url: absoluteUrl("/"),
+        },
     publisher: {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
+      "@id": BUSINESS_ID,
       name: site.legalName,
       logo: { "@type": "ImageObject", url: LOGO_URL, width: 1254, height: 1254 },
     },
@@ -111,9 +117,21 @@ export default function BlogPostPage({ params }: { params: Params }) {
             </h1>
 
             <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-              <span className="text-chrome">{post.author}</span>
+              {authorMember ? (
+                <Link href={`/about#${authorMember.slug}`} className="font-semibold text-chrome hover:text-ink">
+                  {authorMember.name}, {authorMember.role}
+                </Link>
+              ) : (
+                <span className="text-chrome">{post.author}</span>
+              )}
               <span aria-hidden="true">·</span>
               <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+              {post.dateModified && post.dateModified !== post.date ? (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <time dateTime={post.dateModified}>Updated {formatPostDate(post.dateModified)}</time>
+                </>
+              ) : null}
               <span aria-hidden="true">·</span>
               <span>{readingMinutes(post)} min read</span>
             </p>
@@ -138,7 +156,7 @@ export default function BlogPostPage({ params }: { params: Params }) {
                 alt={post.coverAlt ?? post.coverImage.alt}
                 fill
                 priority
-                quality={90}
+                quality={75}
                 sizes="(max-width: 1152px) 92vw, 1088px"
                 className="object-cover object-center"
               />
