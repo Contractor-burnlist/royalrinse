@@ -25,7 +25,7 @@ import { ButtonAnchor, Container, Eyebrow, Section } from "@/components/ui";
 import { allGalleryImages } from "@/lib/gallery";
 import { featuredCities } from "@/lib/serviceAreas";
 import { AREA_SERVED, PROVIDER_REF, breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { site, smsHref, telHref } from "@/lib/site";
+import { HOURS_PROSE, HOURS_TIMEZONE, site, smsHref, telHref } from "@/lib/site";
 import { absoluteUrl } from "@/lib/url";
 import theme from "../site-theme.module.css";
 
@@ -101,7 +101,7 @@ const serviceIncludes: { text: string; href?: string; linkText?: string }[] = [
   },
   { text: "One point of contact, one invoice." },
   {
-    text: "Flexible scheduling. We work seven days a week, 8:00 AM to 8:00 PM, so visits can be booked early in the day or into the evening around your hours.",
+    text: `Flexible scheduling. We work seven days a week: ${HOURS_PROSE} (${HOURS_TIMEZONE}), so visits can be booked early in the day or into the evening around your hours.`,
   },
 ];
 

@@ -15,6 +15,7 @@ import { priorityCities } from "@/lib/serviceAreas";
 import { addOns, ceramicCoating, maintenancePlan, rvDetailing, tiers } from "@/lib/services";
 import {
   CROSS_PLATFORM_REVIEWS_LINE,
+  HOURS_SENTENCE,
   REVIEW_COUNT_DISPLAY,
   REVIEW_RATING_DISPLAY,
   site,
@@ -39,8 +40,6 @@ const proseAddOns = addOns
   .filter((addOn) => PROSE_ADD_ONS.includes(addOn.name))
   .map((addOn) => addOn.name.toLowerCase());
 
-const hoursText = site.hours[0].time.replace(" - ", " to ");
-
 export const priorityCityList = joinList(priorityCities.map((city) => city.name));
 
 /** What we do, in one sentence. Used on the footer block and city pages. */
@@ -53,7 +52,7 @@ export const businessFacts = {
   what: servicesSentence,
   where: `We serve ${priorityCityList}, and the surrounding areas of Riverside County and San Diego County.`,
   credentials: `Royal Rinse is licensed, insured, and bonded, registered with the California DLSE under license ${site.licenseNumber}.`,
-  hours: `We are open Monday through Sunday, ${hoursText}.`,
+  hours: HOURS_SENTENCE,
   contact: `Call or text ${site.phone} to book or get a quote. Pricing is quote-based and depends on your vehicle's size and condition.`,
   differentiators: [
     "We come to you: every detail happens at your home or office, with a fully self-contained rig that carries its own water and power.",

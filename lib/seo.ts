@@ -12,6 +12,7 @@ import {
   GOOGLE_PLACE_ID,
   INSTAGRAM_URL,
   OPENING_HOURS,
+  OPENING_HOURS_TEXT,
   PHONE_TEL,
   PRICE_RANGE,
   SERVICE_AREA_LINE,
@@ -187,14 +188,13 @@ export function siteJsonLd() {
       propertyID: "CA DLSE license",
       value: site.licenseNumber,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [...OPENING_HOURS.days],
-        opens: OPENING_HOURS.opens,
-        closes: OPENING_HOURS.closes,
-      },
-    ],
+    openingHours: [...OPENING_HOURS_TEXT],
+    openingHoursSpecification: OPENING_HOURS.map((spec) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [...spec.days],
+      opens: spec.opens,
+      closes: spec.closes,
+    })),
     // One Service per service page, each with its own areaServed.
     hasOfferCatalog: {
       "@type": "OfferCatalog",

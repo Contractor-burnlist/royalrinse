@@ -7,6 +7,7 @@ import {
   PHONE_ARIA,
   SERVICE_AREA_LINE,
   SERVICE_AREA_PRIORITY,
+  HOURS_TIMEZONE,
   mailHref,
   site,
   telHref,
@@ -116,6 +117,7 @@ export function Footer() {
                 </div>
               ))}
             </dl>
+            <p className="mt-2 text-xs text-muted">{HOURS_TIMEZONE}</p>
 
             <ul className="mt-6 space-y-2 text-sm text-muted">
               <li>
