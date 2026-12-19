@@ -93,25 +93,62 @@ export const site = {
   email: "office@royalrinsemobile.com",
   license: "Licensed, Insured & Bonded: CA DLSE CW-LR-1001298512",
   licenseNumber: "CW-LR-1001298512",
-  // Open 7 days. Single entry — every day is the same, so listing each day
-  // would just be noise.
-  hours: [{ days: "Mon-Sun", time: "8:00 AM - 8:00 PM" }],
+  /**
+   * Open 7 days. Each day is listed because weekday, Saturday, and Sunday
+   * hours differ. All times are Pacific Time.
+   */
+  hours: [
+    { days: "Monday", time: "8:00 AM - 7:00 PM" },
+    { days: "Tuesday", time: "8:00 AM - 7:00 PM" },
+    { days: "Wednesday", time: "8:00 AM - 7:00 PM" },
+    { days: "Thursday", time: "8:00 AM - 7:00 PM" },
+    { days: "Friday", time: "8:00 AM - 7:00 PM" },
+    { days: "Saturday", time: "9:00 AM - 7:00 PM" },
+    { days: "Sunday", time: "8:00 AM - 6:00 PM" },
+  ],
 } as const;
 
-/** Machine-readable hours for JSON-LD. 24-hour time, all seven days. */
-export const OPENING_HOURS = {
-  days: [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-    "Sunday",
-  ],
-  opens: "08:00",
-  closes: "20:00",
-} as const;
+/** Timezone label for every published hours listing. */
+export const HOURS_TIMEZONE = "Pacific Time";
+
+/**
+ * Machine-readable hours for JSON-LD. 24-hour local time, grouped by the
+ * ranges that share the same open and close.
+ */
+export const OPENING_HOURS = [
+  {
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "08:00",
+    closes: "19:00",
+  },
+  {
+    days: ["Saturday"],
+    opens: "09:00",
+    closes: "19:00",
+  },
+  {
+    days: ["Sunday"],
+    opens: "08:00",
+    closes: "18:00",
+  },
+] as const;
+
+/** Compact schema.org openingHours strings, same ranges as OPENING_HOURS. */
+export const OPENING_HOURS_TEXT = [
+  "Mo-Fr 08:00-19:00",
+  "Sa 09:00-19:00",
+  "Su 08:00-18:00",
+] as const;
+
+/**
+ * Grouped hours for prose. Weekdays share one range, so listing each day
+ * would bury the Saturday and Sunday differences.
+ */
+export const HOURS_PROSE =
+  "Monday through Friday 8:00 AM to 7:00 PM, Saturday 9:00 AM to 7:00 PM, and Sunday 8:00 AM to 6:00 PM";
+
+/** Full sentence used in facts, accessibility copy, and fleet scheduling. */
+export const HOURS_SENTENCE = `We are open ${HOURS_PROSE} (${HOURS_TIMEZONE}).`;
 
 export const telHref = PHONE_TEL;
 export const smsHref = SMS_TEL;

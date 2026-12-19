@@ -6,6 +6,7 @@ import {
   GOOGLE_REVIEWS_URL,
   PHONE_ARIA,
   SERVICE_AREA_LINE,
+  HOURS_TIMEZONE,
   mailHref,
   site,
   telHref,
@@ -22,7 +23,14 @@ export const metadata: Metadata = buildMetadata({
 });
 
 /** NAP rows — the canonical name/phone/email/area, identical to the footer + schema. */
-const details: { icon: string; label: string; value: string; href?: string; aria?: string }[] = [
+const details: {
+  icon: string;
+  label: string;
+  value: string;
+  href?: string;
+  aria?: string;
+  hours?: boolean;
+}[] = [
   {
     icon: "car",
     label: "Business",
@@ -49,7 +57,8 @@ const details: { icon: string; label: string; value: string; href?: string; aria
   {
     icon: "calendar",
     label: "Hours",
-    value: `${site.hours[0].days} · ${site.hours[0].time}`,
+    value: HOURS_TIMEZONE,
+    hours: true,
   },
 ];
 
@@ -85,7 +94,22 @@ export default function ContactPage() {
                         {row.label}
                       </dt>
                       <dd className="mt-1 text-base text-ink">
-                        {row.href ? (
+                        {row.hours ? (
+                          <div>
+                            <dl className="space-y-1">
+                              {site.hours.map((entry) => (
+                                <div
+                                  key={entry.days}
+                                  className="flex max-w-xs justify-between gap-6"
+                                >
+                                  <dt>{entry.days}</dt>
+                                  <dd className="font-semibold">{entry.time}</dd>
+                                </div>
+                              ))}
+                            </dl>
+                            <p className="mt-2 text-sm text-muted">{row.value}</p>
+                          </div>
+                        ) : row.href ? (
                           <a
                             href={row.href}
                             aria-label={row.aria}

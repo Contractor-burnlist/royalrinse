@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { mailHref, site, smsHref, telHref } from "@/lib/site";
+import { HOURS_SENTENCE, mailHref, site, smsHref, telHref } from "@/lib/site";
 import { Container, Eyebrow, Icon, Section } from "@/components/ui";
 
 export const metadata: Metadata = buildMetadata({
@@ -16,7 +16,7 @@ export const metadata: Metadata = buildMetadata({
  * on every deploy and claim a review that never happened. Change it when the
  * statement itself is reviewed or edited.
  */
-const LAST_UPDATED = "2026-10-02";
+const LAST_UPDATED = "2026-12-19";
 
 const lastUpdatedDisplay = new Date(`${LAST_UPDATED}T00:00:00Z`).toLocaleDateString(
   "en-US",
@@ -184,8 +184,7 @@ export default function AccessibilityPage() {
                 <a href={telHref} className={contactLink}>
                   {site.phone}
                 </a>{" "}
-                to get a quote and book. We are open{" "}
-                {site.hours[0].time.replace(" - ", " to ")}, seven days a week.
+                to get a quote and book. {HOURS_SENTENCE}
               </p>
             </div>
           </section>
